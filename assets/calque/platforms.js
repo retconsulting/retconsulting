@@ -4,7 +4,18 @@
  let index=0,paused=false,visible=false,timer,animations=[]
  const base=document.currentScript.src,fr=document.documentElement.lang==='fr'
  const files=['','../v17/studio/dueday-ipad-insights-1400.webp','macbook/dark-1000.png','ret-consulting-'+(fr?'fr':'en')+'.png']
- const images=files.map(file=>{if(!file)return null;const image=new Image();image.src=new URL(file,base);return image})
+ const images=[]
+ function preload(i){
+  if(!files[i]||images[i])return
+  const image=new Image()
+  image.src=new URL(files[i],base)
+  images[i]=image
+ }
+ const phone=matchMedia(document.querySelector('link[data-phone]').media)
+ if(!phone.matches){
+  files.forEach((_,i)=>preload(i))
+  views.forEach(view=>view.querySelectorAll('img[loading=lazy]').forEach(img=>img.loading='eager'))
+ }
  views.forEach(v=>v.insertAdjacentHTML('beforeend','<svg aria-hidden="true" data-cq-pointer viewBox="0 0 32 36"><path d="M2 2 28 21 16 22 9 33Z" fill="currentColor" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>'))
  let film
  function play(view,i){
@@ -50,6 +61,7 @@
  }
  let outgoing
  function show(i){
+  preload(i)
   const before=views[index],view=views[i],changed=i!==index
   const motion=changed&&!reduced.matches&&!!view.animate
   const sameFrame=index>=2&&i>=2
@@ -80,7 +92,10 @@
   views.forEach((v,j)=>{v.hidden=i!==j;buttons[j].setAttribute('aria-pressed',String(i===j))})
   reel.querySelector('i').className='sx-pico sx-pico--'+view.dataset.kind
   reel.querySelector('.sx-reel-word').textContent=view.dataset.label
-  play(view,i)
+  const frame=view.querySelector('img')
+  if(!frame.complete&&phone.matches){
+   frame.addEventListener('load',()=>{if(index===i){play(view,i);schedule()}},{once:true})
+  }else play(view,i)
   if(motion){
    const ease='cubic-bezier(.22,.74,.19,1)'
    const animate=(el,frames,duration,delay=0,easing=ease)=>{

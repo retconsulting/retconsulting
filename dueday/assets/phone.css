@@ -1,0 +1,13 @@
+.doc-head .points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doc-head .points li:first-child{grid-column:1/-1}
+.doc-head .points li a{display:flex;justify-content:center;text-align:center;padding:8px;line-height:1.15;text-wrap:balance;font-size:clamp(14px,3.8vw,16px)}
+.phone-index{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.phone-index a{font-size:16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;text-underline-offset:4px}
+.hero-copy .phone-index a{color:white;text-shadow:0 1px 2px #4f279c}
+.hero-copy .phone-index a:after{content:"↓"}
+.doc-body .phone-index {justify-content:start;column-gap:13px;margin-top:4px}
+.doc-body .phone-contents{margin-top:18px;border-block:1px solid #e4d9fc;padding:4px 0}
+.doc-body .phone-contents summary{cursor:pointer;color:var(--deep);font-weight:850;font-size:18px;padding:12px 0}
+.doc-body .phone-contents nav{display:grid;gap:0;justify-content:stretch}
+.doc-body .phone-contents a{justify-content:start;padding-block:6px;text-decoration:none}
+.ground :is(h2,h3)[id]{scroll-margin-top:24px}

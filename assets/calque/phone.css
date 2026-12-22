@@ -1,0 +1,163 @@
+/* Téléphones. La feuille n'est activée que par l'attribut media de la page. */
+@layer resets {
+  html.cq-root:is([data-page="advisory"],[data-page="studio"],[data-page="learning"]) {
+    --ret-hero: clamp(1.5rem, 7vw, 1.75rem);
+    --ret-title: clamp(1.25rem, 5.6vw, 1.375rem);
+  }
+  #practices .object .activity-name .flag { font-size:1.125rem!important }
+  #practices .object .practice-definition { font-size:var(--ret-body)!important }
+  #practices .object .lessonpaper b { font-size:1.3rem!important }
+  #practices .delivery li { font-size:max(.875rem,14px)!important }
+  .ab-panel .mission-toggle { font-size:var(--ret-body)!important }
+  .story-controls .story-label { font-size:var(--ret-small)!important }
+}
+.topbar .commands { flex:none; gap:4px }
+.topbar .commands .menu { width:44px;min-width:44px;height:44px }
+.topbar .topin { gap:4px }
+.topbar .topin > .brand { min-width:0;flex-shrink:1 }
+.topbar .topin .ret-lockup { max-width:100%;flex-shrink:1 }
+.topbar .rc-langtoggle__opt { white-space:nowrap; min-width:max-content; padding-inline:4px }
+.topbar .rc-langtoggle__sep { margin-inline:0 }
+@media(max-width:23.6em){
+  .topbar .commands {gap:0}
+  .topbar .commands .black {padding-inline:10px}
+  .topbar .rc-langtoggle :is(.is-active,.rc-langtoggle__sep){display:none}
+  .topbar .rc-langtoggle__opt:not(.is-active){width:auto;min-width:38px}
+}
+.topbar #navmenu.open {max-height:calc(100dvh - 76px);overflow:auto}
+.topbar #navmenu .black { margin:8px 0 0;justify-content:center;min-height:44px;color:var(--cq-on-action) }
+.rc-footer .rc-footer__grid .footer-directory {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:12px;align-items:start}
+.rc-footer .footer-directory>div:last-child {grid-column:1}
+.rc-footer .footer-directory>div:nth-child(2) {grid-column:2;grid-row:1/3}
+.rc-footer .footer-directory .rc-footer__title {margin:0 0 6px}
+.rc-footer .footer-directory .rc-footer__link {min-height:44px;padding-block:4px}
+.rc-footer .rc-footer__bottom {margin-top:24px;padding-top:20px}
+.rc-footer .rc-footer__grid {row-gap:24px}
+@media(max-width:19em){
+ .rc-footer .rc-footer__grid .footer-directory{display:flex;flex-direction:column;align-items:stretch}
+ .rc-footer .footer-directory .rc-footer__link{overflow-wrap:anywhere}
+}
+/* Le sélecteur reste dans le flux. Un seul défilement, y compris en paysage. */
+#contact #subject-panel:not([hidden]){position:relative;inset:auto;max-height:none!important;margin-top:8px;overflow:visible;box-shadow:none}
+#contact #subject-panel .subject-choice {min-height:44px}
+#contact .brief-reference {scroll-margin-top:12px}
+#contact #subject-panel .subject-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:18em){
+ #contact #subject-panel .subject-filters {grid-template-columns:1fr}
+ #contact #subject-panel .subject-filters button {flex-direction:row;min-height:44px}
+}
+/* Accueil */
+.role-pills li {max-width:100%;flex-wrap:wrap;justify-content:center;row-gap:0}
+.role-pills li>.role-words {max-width:100%;min-width:0}
+.role-pills .role-words span {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:22em){
+ .role-pills .role-words {width:auto!important;overflow:visible}
+ .role-pills .role-words span.outgoing {display:none}
+ .role-pills li {border-radius:1.4em}
+ .role-pills li>span:not(.role-summary) {white-space:normal}
+ .intro .hello .home-signature {white-space:normal}
+}
+#practices.board {width:min(90%,420px);margin-top:36px}
+#practices .canvas {display:flex;flex-direction:column;gap:26px;align-items:stretch;reading-flow:normal}
+#practices .canvas .object {display:flex;flex-direction:column;align-items:stretch;position:relative;margin:0;padding:16px 0 0;border-top:1px solid var(--cq-line-soft);text-align:left}
+#practices .object .activity-name {order:-2;margin:0;min-height:44px;align-self:start}
+#practices .brief .activity-name {max-width:calc(100% - 88px)}
+#practices .object .flag {white-space:normal;justify-content:start;gap:6px;line-height:1.18}
+#practices .object .flag span {gap:.4em;min-width:0}
+#practices .object .flag svg {flex:none}
+#practices .object .practice-definition{order:-1;margin:0 0 16px;line-height:1.36;max-width:none;color:var(--cq-muted)}
+#practices .object .thing {width:100%;height:auto;align-self:center}
+#practices .object:not(.product) .sheet {width:100%;height:auto;min-height:0;padding:18px;border-radius:16px}
+#practices .brief .task-window {height:8.75rem}
+#practices .brief .delivery li {height:25%;gap:.6em}
+#practices .lesson .lessonpaper {min-height:11rem;gap:18px}
+#practices .lesson .lessonpaper .high {white-space:normal}
+#practices .lesson .chain {gap:12px}
+#practices .lesson .chain :is(span,img){height:2.2em;width:2.2em}
+#practices .product .thing {width:min(100%,276px);height:min(78cqw,232px)}
+#practices .product .studio-example .device {width:38%;max-height:100%;object-fit:contain}
+#practices .product .studio-example[data-app="caly"] .device {width:54%}
+#practices .product .thing .app {width:15%}
+#practices.board>button.cq-next {inset:16px 0 auto auto}
+#practices.board>button.cq-replay{inset:16px 44px auto auto}
+@media(max-width:365px) and (prefers-reduced-motion:no-preference){#practices .brief .delivery li{height:33.333%}}
+@media(prefers-reduced-motion:reduce),(max-width:22em){
+ #practices .brief .task-window,#practices .brief .delivery li{height:auto}
+ #practices .brief .delivery li{min-height:2em;padding-block:.3em}
+ #practices .brief .delivery ol{transform:none!important;translate:none!important}
+}
+@media(max-width:19em){
+ #practices .brief .activity-name {max-width:100%;margin-top:44px}
+ #practices .object .flag span {overflow-wrap:anywhere}
+}
+/* Consulting */
+.role-story .story-controls {display:grid;grid-template-columns:1fr auto auto;gap:0;align-items:center;margin-top:10px}
+.story-controls .story-label {grid-column:1;line-height:1.3;color:var(--cq-action);font-weight:550;min-width:0}
+.story-label:first-letter{text-transform:uppercase}
+.role-story .story-points{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role-story .story-points button {width:100%;height:44px;border-radius:8px}
+.role-story .story-points button span {width:100%}
+.role-story .story-controls>button {height:44px;width:44px}
+#roles .vp-lane:has([aria-pressed=true]) .vp-seg {
+ color:var(--cq-action);box-shadow:inset 0 0 0 1px currentColor
+}
+#roles .vp-lane:has([aria-pressed=true]) .vp-lane-track:before {
+ content:attr(data-caption);align-self:center;color:var(--cq-muted);font-weight:550
+}
+#roles .vp-lane:has([aria-pressed=true]) .vp-lane-track {flex-wrap:wrap}
+/* Studio */
+#work .study-tabs:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;align-items:stretch;border-bottom:0}
+#work .study-tabs button:not(.study-tab-yours) {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:8px 0;gap:5px;width:100%}
+#work .study-tabs button:not(.study-tab-yours) img {width:28px;height:28px}
+#work .study-tabs button.study-tab-yours {grid-column:1/-1;justify-self:center;justify-content:center;min-height:48px;margin:6px auto 0}
+#work .study-tabs button.study-tab-yours[aria-selected=true] .study-yours-pill {background:var(--cq-action);color:var(--cq-on-action)}
+#work .study-stage[data-ready] .study-case[aria-hidden=true] img[loading=lazy] {display:none}
+@media(max-width:22em){
+ #work .study-tabs:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #work .study-tabs button:not(.study-tab-yours){flex-direction:row;min-height:52px}
+}
+@media(max-width:16em){#work .study-tabs button:not(.study-tab-yours){flex-direction:column}}
+/* Learning */
+#finder .cf-step[data-cf-step=team]>.cf-unsure {
+ display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 auto 10px;
+ padding:8px 14px;border:1px solid var(--cq-line-soft);border-radius:24px;color:var(--cq-action);text-decoration:none
+}
+#finder .cf-teams{grid-template-columns:repeat(auto-fit,minmax(min(134px,100%),1fr))}
+#finder .cf-pick {scroll-margin-top:12px}
+@media(max-height:440px){
+ #finder .cf-pick{padding-block:12px}
+ #finder .cf-bar{margin-bottom:2px}
+ #finder .vp-builder-q {margin-bottom:10px}
+}
+/* À propos et mentions */
+#track-record .ab-stage .ab-panel {display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;text-align:left;padding:14px 0}
+#track-record .ab-stage .ab-panel>:not(svg) {grid-column:1}
+#track-record .ab-panel .bio-art{display:none}
+#track-record .ab-panel:has([aria-expanded=true]) .bio-art{display:block;width:178px;grid-column:1;grid-row:3;justify-self:center;order:0;margin:14px 0}
+#track-record .ab-panel .ab-sector{font-size:var(--ret-small);padding-right:10px}
+#track-record .ab-panel .bio-tools{justify-content:start!important}
+#track-record .ab-panel .ab-sector{color:var(--cq-muted);line-height:1.4}
+#track-record .ab-panel .ab-role{grid-column:1/-1;padding-top:12px}
+#track-record .ab-panel .ab-role[hidden]{display:none}
+#track-record .ab-panel h3 {width:100%}
+#track-record .ab-panel .mission-toggle {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;width:100%;background:none;color:var(--cq-ink);text-align:left;font-weight:600;letter-spacing:-.02em;line-height:1.3;border:0;padding:0}
+.mission-toggle:after{content:'';flex:none;width:8px;height:8px;border:solid var(--cq-action);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:0 6px 4px 3px}
+.mission-toggle[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-4px}
+#main .vp-open--short:has(+.vp-legal){padding-bottom:24px;margin-bottom:0}
+#main .vp-open--short:has(+.vp-legal) .vp-open-copy {padding-bottom:0;border-bottom:0}
+#main .vp-open--short+.vp-legal {margin-top:0;padding-top:0}
+#main .vp-legal [data-legal-index] a{min-height:44px}
+
+#practices .object .lessonpaper .course-title {white-space:normal;text-wrap:pretty}
+@media(max-width:19em) {
+ .sx-open.vp-open .vp-actions, #consulting .vp-actions {flex-wrap:wrap}
+ .sx-open .sx-reel-end, .sx-open .sx-reel, .lead-role, .lead-role .cq-mention {max-width:100%;white-space:normal}
+ .lead-role .role-value {white-space:normal;overflow-wrap:anywhere}
+ html.cq-root:is([data-page="advisory"],[data-page="studio"]) #page-title {--ret-hero:min(1.5rem,9vw)}
+ .tool-flow .tool-list button {white-space:normal;overflow-wrap:anywhere}
+ .artboard .tool-flow {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .artboard .tool-flow .tool-list {grid-row:1;grid-column:1/-1}
+ .artboard .tool-flow .flow-arrow {display:none}
+ .artboard .tool-flow .flow-example {grid-row:2}
+ .artboard:has(.tool-flow) {height:auto}
+}

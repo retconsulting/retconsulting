@@ -1,0 +1,15 @@
+.stage .phone-devices{margin:0 auto 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(360px,100%);background:var(--line);border-radius:14px;padding:3px}
+.stage .phone-devices button{min-height:44px;background:transparent;color:var(--ink);font:500 14px var(--sans);border:0;border-radius:11px;cursor:pointer}
+.stage .phone-devices button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 3px #13141a18}
+.phone-devices button:focus-visible{outline:2px solid var(--dot);outline-offset:1px}
+.stage .family .dev[hidden]{display:none}
+.stage .family {align-items:center;min-height:clamp(320px,110vw,450px)}
+.stage .family .d-iphone {width:min(54vw,210px)}
+.stage .family .d-ipad {width:min(78vw,320px)}
+.stage .family .d-mac {width:min(90vw,540px)}
+.stage .family .d-open {width:min(80vw,330px)}
+.doc .phone-index {display:flex;gap:4px 20px;flex-wrap:wrap;margin:10px 0 0}
+.doc .phone-index a,.doc article a[href$=".txt"]{display:inline-flex;align-items:center;min-height:44px;color:var(--dot);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.doc article a[href$=".txt"]{padding-inline:6px}
+.doc article .reading-block {margin-block:20px;line-height:1.58}
+.doc article .reading-block::first-line{font-weight:560}

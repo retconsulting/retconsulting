@@ -1,0 +1,20 @@
+.cy-box[open] {
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:12px;
+  height:100dvh;
+  padding:max(66px,calc(env(safe-area-inset-top) + 56px)) 12px max(12px,env(safe-area-inset-bottom));
+  overflow:hidden;
+}
+.cy-box .cy-close {top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.cy-box figure {width:100%;height:100%;min-height:0;align-items:center;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.cy-box img {min-height:0;max-height:100%;height:100%;width:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.cy-box figcaption {max-height:25dvh;overflow:auto;line-height:1.35;padding:0 6px}
+.cy-box nav {display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(100%,360px);font-size:14px;font-variant-numeric:tabular-nums}
+.cy-box nav button {font:inherit;font-weight:600;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:24px;color:var(--ink);background:var(--canvas);cursor:pointer}
+.cy-box nav button:active {background:var(--line)}
+.cy-box nav span {white-space:nowrap}
+@media (max-height:500px) {
+  .cy-box[open] {padding:10px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:6px}
+  .cy-box figure {grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:100%}
+  .cy-box figcaption {max-height:calc(100% - 60px);margin-top:48px;text-align:left}
+}
