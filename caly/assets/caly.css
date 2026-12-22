@@ -1,130 +1,627 @@
-/* Caly · page-specific styles. Shared app-page styles live in /assets/paysage/products.css. */
-.ed-app[data-product="caly"] {--product-horizon:58% 62%}
-.ed-app[data-product="caly"]:not(.ed-app-doc) .ls-hero::before {
-  background:linear-gradient(180deg,#070b129c,transparent 24%,transparent 68%,var(--pg-ground)),linear-gradient(90deg,#0b1018d6,#0b1018b0 35%,#0f141c2e 64%,transparent 90%);
-}
-.ed-app[data-product="caly"] .ls-brand img {border-radius:6px}
-.ed-app[data-product="caly"] .product-hero-screen {height:clamp(275px,31vw,500px)}
-.ed-app[data-product="caly"] .ls-feature {border-color:#262a30}
+/* Caly: the page is a sheet of the app's own stationery. Colours and shapes follow the app. */
 
-/* The four objects, drawn as they appear on the grid */
-.ed-app[data-product="caly"] .ls-feature .ed-plate:has(.ed-window)::before {background:linear-gradient(145deg,#1a243321,transparent 46%,#1220353d)}
-.ed-app[data-product="caly"] .ls-feature .ed-window {
-  width:84%;max-width:430px;color:#f1f4f8;border:1px solid #dfe9ff2d;background:#1d232c;
-  box-shadow:inset 0 1px 0 #e6f0ff22,0 12px 30px #080b1040;
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .ed-app[data-product="caly"] .ls-feature .ed-window {
-    background:linear-gradient(132deg,#5c7ea425,transparent 48%,#4b6b9a2d),rgb(18 23 31 / 74%);
-    -webkit-backdrop-filter:blur(19px) saturate(.9);backdrop-filter:blur(19px) saturate(.9);
-  }
+
+:root {
+  /* Stationery: a cool, neutral ground. Colour belongs to the entries, never to the page. */
+  --sheet: #F3F4F7;
+  --canvas: #FFFFFF;
+  --rail: #E9EBF0;
+  --wash: #F7F8FA;
+  --line: #E2E5EA;
+  --ink: #15171C;
+  --graphite: #565B67;
+  --secondary: #626876;
+  --cherry: #D81B45;
+  --cherry-text: #BC143A;   /* cherry, one step deeper: 4.5:1 on the rose wash of the tag */
+  --rule: #D9DDE5;          /* --line as it reads on the ground instead of on white */
+
+  --halo-blue: #CFE0FF;
+  --halo-lilac: #E6DBFF;
+  --halo-mint: #D5F1E8;
+
+  /* Entries: fill, and the ink printed on it. */
+  --azure: #74A6FF;
+  --mint: #62D9A9;
+  --mint-ink: #063B28;
+  --lemon: #E4F250;
+  --lemon-ink: #343A00;
+  --violet: #B590FF;
+  --violet-ink: #1F0B5C;
+  --peach: #FFAE62;
+  --rose: #FF88A8;
+  --rose-ink: #520820;
+
+  --r-card: 12px;
+  --r-panel: 20px;
+
+  /* Casts of the app: a white key, and a large white surface. */
+  --key: 0 3px 14px rgb(21 23 28 / .07), 0 .5px 2px rgb(21 23 28 / .08);
+  --panel: 0 8px 22px rgb(21 23 28 / .055), 0 1px 2px rgb(21 23 28 / .04);
+
+  --pad: 20px;              /* page margin, and the hour gutter on wide screens */
+  --axis: 0px;              /* from the edge of the content back to the line of the day */
 }
-.ed-app[data-product="caly"] .ed-windowbar {border-color:#e2ecff18}
-.ed-app[data-product="caly"] .ed-windowbar i {background:#dbe6f784}
+
+/* Ground */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--sheet);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body.cy {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The three pools of light behind every window of the app. */
+body.cy::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(circle 62vmax at 4% 0, color-mix(in srgb, var(--halo-blue) 62%, transparent), transparent),
+    radial-gradient(circle 58vmax at 100% 96%, color-mix(in srgb, var(--halo-lilac) 50%, transparent), transparent),
+    radial-gradient(circle 42vmax at 2% 100%, color-mix(in srgb, var(--halo-mint) 42%, transparent), transparent);
+}
+
+:where(.cy) :where(h1, h2, h3, p, ul, dl, dd, figure) { margin: 0; padding: 0; }
+:where(.cy) :where(ul) { list-style: none; }
+:where(.cy) :where(img) { display: block; max-width: 100%; height: auto; }
+:where(.cy) :where(a) { color: inherit; }
+.cy [hidden] { display: none; }
+.cy [id] { scroll-margin-top: 24px; }
+.cy :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* The pools of light may run past the window. */
+.cy main { overflow-x: clip; }
+
+.cy-wrap {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.cy-skip {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: var(--pad);
+  padding: 12px 20px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  transform: translateY(-80px);
+}
+.cy-skip:focus { transform: none; }
+
+/* Headings in two tones, like « 23–29 novembre » above the grid. */
+.cy h1, .cy h2 { overflow-wrap: anywhere; font-weight: 650; text-wrap: balance; }
+.cy h1 { font-size: clamp(2.15rem, 1.1rem + 5.3vw, 5.125rem); line-height: 1.02; letter-spacing: -.04em; }
+.cy h2 { font-size: min(11vw, clamp(1.875rem, .9rem + 2.15vw, 2.875rem)); line-height: 1.06; letter-spacing: -.034em; }
+.cy-a, .cy-b { display: inline-block; }
+.cy-b { color: var(--graphite); font-weight: 400; }
+
+.cy-copy p { margin-top: 16px; max-width: 34em; color: var(--graphite); text-wrap: pretty; }
+
+/* Header */
+.cy-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 14px;
+}
+.cy-word {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 44px;
+  margin-right: auto;
+  border-radius: 8px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.044em;
+  text-decoration: none;
+}
+.cy-mark { flex: none; }
+.cy-studio {
+  padding: 0 14px;
+  border-radius: 22px;
+  color: var(--graphite);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.cy-studio:hover { color: var(--ink); }
+@media (max-width: 359px) { .cy-studio { display: none; } }
+
+/* Segmented control. The targets are 44 px high, the track around them 40. */
+.cy-seg { position: relative; display: flex; padding: 0 3px; }
+.cy-seg::before, .cy-seg a::before { content: ""; position: absolute; border-radius: 22px; }
+.cy-seg::before { inset: 2px 0; background: var(--rail); }
+.cy-seg a {
+  position: relative;
+  min-width: 46px;
+  border-radius: 22px;
+  color: var(--graphite);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 44px;
+  text-align: center;
+  text-decoration: none;
+  isolation: isolate;
+}
+.cy-seg a:hover { color: var(--ink); }
+.cy-seg [aria-current] { color: var(--ink); font-weight: 600; }
+.cy-seg [aria-current]::before {
+  z-index: -1;
+  inset: 5px 0;
+  background: var(--canvas);
+  box-shadow: 0 2px 6px rgb(21 23 28 / .09), 0 .5px 1px rgb(21 23 28 / .08);
+}
+
+/* Buttons and chips */
+.cy-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 22px;
+  background: var(--canvas);
+  box-shadow: var(--key);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-align: center;
+  text-decoration: none;
+}
+.cy-ink { background: var(--ink); color: #fff; box-shadow: 0 4px 12px rgb(21 23 28 / .16); }
+.cy-ink:hover { background: #2A2D36; }
+.cy-btn:not(.cy-ink):hover { background: var(--wash); }
+
+.cy-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cy-chips li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 17px;
+  background: var(--canvas);
+  box-shadow: var(--key);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -.005em;
+}
+.cy-chips li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: inset 0 0 0 .5px rgb(21 23 28 / .22);
+}
+
+/* Hero */
+.cy-hero { padding-top: clamp(28px, 4vw, 52px); }
+.cy-tag {
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 14px;
+  background: rgb(255 136 168 / .22);
+  color: var(--cherry-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.cy h1 { margin-top: 18px; }
+.cy-lead {
+  max-width: 46em;
+  margin-top: 20px;
+  color: var(--graphite);
+  font-size: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.cy-start { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 20px; margin-top: 26px; }
+
+/* The Duo stands in front of the iPad, over its lower right corner. */
+.cy-stage { position: relative; margin-top: clamp(36px, 4.4vw, 60px); padding-bottom: 2%; }
+.cy-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16% -14% -14%;
+  background:
+    radial-gradient(closest-side, rgb(116 166 255 / .42), rgb(116 166 255 / 0)) 0 0 / 74% 100% no-repeat,
+    radial-gradient(closest-side, rgb(181 144 255 / .4), rgb(181 144 255 / 0)) 100% 100% / 70% 100% no-repeat;
+}
+.cy-ipad { width: 88%; }
+.cy-stage .cy-duo { position: absolute; right: 0; bottom: 0; width: 23%; }
+
+/* Devices stand on the ground, over a pool of the colour of the hour. */
+.cy-shot { display: block; position: relative; border-radius: 4.5% / 6.4%; }
+.cy-shot img { width: 100%; }
+.cy-stage img, .cy-visual img, .cy-thumbs img {
+  filter: drop-shadow(0 1px 2px rgb(27 36 64 / .2)) drop-shadow(0 18px 28px rgb(27 36 64 / .16));
+}
+.cy-visual { position: relative; min-width: 0; }
+.cy-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -26% -16%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pool) 38%, transparent) 40%, color-mix(in srgb, var(--pool) 20%, transparent) 70%, transparent);
+}
+.cy-tall .cy-shot { width: min(100%, 424px); margin-inline: auto; }
+.cy-tall::before { inset: -8% 0; }
+
+/* The same phone, folded and unfolded: widths follow the two image ratios, so the heights match. */
+.cy-pair { display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 2.5%; }
+.cy-pair .cy-open { flex: 1.398 1 0; min-width: 0; }
+.cy-pair .cy-closed { flex: .7018 1 0; min-width: 0; }
+
+/* A day: every feature starts on its hour. */
+.cy-day { position: relative; margin-top: clamp(64px, 8vw, 120px); }
+.cy-feature { position: relative; padding-bottom: clamp(64px, 9vw, 120px); }
+.cy-feature > .cy-visual { margin-top: 36px; }
+
+.cy-hour, .cy-now { display: flex; align-items: center; }
+.cy-hour {
+  gap: 12px;
+  margin-bottom: 28px;
+  color: var(--graphite);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cy-hour::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* The current time, across the grid. */
+.cy-now::before {
+  content: "";
+  flex: none;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-right: -5px;
+  border-radius: 50%;
+  background: var(--cherry);
+  box-shadow: 0 0 0 1.5px var(--sheet);
+}
+.cy-now::after { content: ""; flex: 1; height: 1px; background: var(--cherry); }
+.cy-clock {
+  order: -1;
+  margin-right: 5px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--cherry);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Extra screens hang on the half hour, a dotted rule in the grid. */
+.cy-more { margin-top: clamp(48px, 6vw, 80px); padding-top: 22px; background: repeating-linear-gradient(90deg, var(--rule) 0 3px, transparent 3px 8px) 0 0 / 100% 1px no-repeat; }
+.cy h3 { font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: -.01em; }
+.cy-thumbs { display: flex; gap: 16px; margin-top: 18px; }
+.cy-thumbs li { flex: var(--r) 1 0; min-width: 0; }
+.cy-thumbs img { filter: drop-shadow(0 1px 1px rgb(27 36 64 / .18)) drop-shadow(0 8px 12px rgb(27 36 64 / .12)); }
+/* The capture of the Mac stops before its right edge: it fades into the ground. */
+.cy.cy img[src*="mac-week"] { filter: none; mask: linear-gradient(90deg, #000 84%, transparent); }
+.cy-cap { display: block; margin-top: 12px; color: var(--graphite); font-size: 13px; line-height: 17px; }
+@media (max-width: 599px) {
+  .cy-thumbs.is-wide { flex-wrap: wrap; gap: 20px 14px; }
+  .is-wide li { flex: 1 0 calc(50% - 7px); }
+  .is-wide li:first-child { flex-basis: 100%; }
+}
+
+/* The four objects, drawn on a piece of the day view. */
 .cy-grid {
-  --cy-row:clamp(30px,3.1vw,40px);
-  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;
-  margin:0;padding:10px 12px 12px;border-radius:12px;background:#f6f7fb;color:#1b1f27;
-  font:500 12px/1.25 var(--pg-sans);box-shadow:inset 0 0 0 1px #ffffff,0 1px 2px #0b0f1626;
+  --hour: 74px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  background: var(--canvas);
+  box-shadow: var(--panel);
 }
-.cy-hours {display:grid;grid-template-rows:auto repeat(4,var(--cy-row));color:#8a909c;font-size:11px;font-variant-numeric:tabular-nums}
-.cy-hours span {align-self:start;transform:translateY(-.55em)}
-.cy-hours span:first-child {transform:none;visibility:hidden;height:26px}
-.cy-day {position:relative;display:grid;grid-template-rows:auto repeat(4,var(--cy-row));min-width:0}
-.cy-day::before {content:"";position:absolute;inset:26px 0 0;background:repeating-linear-gradient(180deg,#dfe2ea 0 1px,transparent 1px var(--cy-row));pointer-events:none}
-.cy-flagrow {height:26px;display:flex;align-items:center}
-.cy-flag {
-  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 7px;border-radius:5px 9px 9px 5px;
-  background:#fff;color:#2a2f39;box-shadow:inset 0 0 0 1px #d5d9e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.cy-due {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--line), var(--line)) 56px 0 / 1px 100% no-repeat;
 }
-.cy-flag::before {content:"";flex:none;width:9px;height:11px;background:#c2264b;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
-.cy-item {position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:2px 0;padding:0 11px;border-radius:9px;overflow:hidden}
-.cy-item b {font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cy-item small {font:400 11px/1.3 var(--pg-sans);opacity:.74;white-space:nowrap}
-.cy-appt {grid-row:2;background:#59cfa2;color:#0c2a1f}
-.cy-hold {grid-row:3 / span 2;justify-content:flex-start;padding-top:8px;background:#e8e2fb;color:#2d2350;box-shadow:inset 0 0 0 1px #cfc4f3}
-.cy-hold::after {content:"";position:absolute;inset:0 0 0 auto;width:9px;background:repeating-linear-gradient(135deg,#8f78dc 0 2px,transparent 2px 5px)}
+.cy-flag { width: 13px; justify-self: center; color: var(--secondary); }
+.cy-deadline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  max-width: calc(100% - 14px);
+  height: 30px;
+  margin-left: 7px;
+  padding: 0 14px 0 12px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+/* White paper, a wash of the task's colour, and a staff on the leading edge. */
+.cy-deadline, .is-due {
+  background: linear-gradient(90deg, var(--rose) 3px, rgb(255 136 168 / .26) 3px, rgb(255 136 168 / .07)), var(--canvas);
+  box-shadow: inset 0 0 0 1px rgb(255 136 168 / .42), 0 1px 3px rgb(200 90 120 / .16);
+}
+.cy-deadline svg { flex: none; width: 11px; color: var(--rose-ink); }
+.cy-hours { color: var(--secondary); font-size: 11.5px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.cy-hours span { display: block; height: var(--hour); padding-right: 12px; line-height: 16px; text-align: right; translate: 0 -8px; }
+.cy-hours span:first-child { translate: 0 3px; }
+/* Full rules on the hour, dotted ones on the half hour. */
+.cy-column {
+  position: relative;
+  border-left: 1px solid var(--line);
+  background:
+    radial-gradient(1.8px .8px at 3px 50%, #D5D9E1 90%, transparent) 0 0 / 8px var(--hour),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 -1px / 100% var(--hour);
+}
+.cy-entry {
+  position: absolute;
+  inset: calc(var(--at) * var(--hour) + 1px) 14px auto 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--for) * var(--hour) - 4px);
+  padding: 0 24px 11px 13px;
+  border-radius: var(--r-card);
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: -.012em;
+}
+.cy-entry b, .cy-ticket b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.cy-entry small { margin-top: 1px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .005em; font-variant-numeric: tabular-nums; opacity: .8; }
+/* The grip that lengthens an entry. */
+.cy-entry::after { content: ""; position: absolute; left: calc(50% - 13px); bottom: 4px; width: 26px; height: 3px; border-radius: 2px; background: currentColor; opacity: .16; }
+.cy-appt {
+  --at: .25;
+  --for: 1.25;
+  background:
+    radial-gradient(circle 170px at 0 0, rgb(255 255 255 / .22), rgb(255 255 255 / 0)),
+    linear-gradient(color-mix(in srgb, var(--mint), #fff 14%), var(--mint));
+  color: var(--mint-ink);
+  box-shadow: inset 0 1px rgb(255 255 255 / .6), inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 -1px rgb(6 59 40 / .16), 0 5px 11px rgb(80 178 138 / .34), 0 1px 2px rgb(21 23 28 / .06);
+}
+.cy-held {
+  --at: 1.5;
+  --for: 1;
+  background:
+    repeating-linear-gradient(45deg, rgb(31 11 92 / .66) 0 1px, transparent 1px 4.6px) 100% 0 / 10px 100% no-repeat,
+    linear-gradient(var(--violet), var(--violet)) 100% 0 / 10px 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--violet) 20%, #fff), color-mix(in srgb, var(--violet) 32%, #fff));
+  color: var(--violet-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 92%, var(--violet-ink)), 0 5px 11px rgb(154 120 224 / .26), 0 1px 2px rgb(21 23 28 / .06);
+}
+/* A ticket: a lit stub, a notch at each end of the perforation, and pale paper for the title. */
+.cy-ticket, .cy-mini.is-task {
+  --stub: 44px;
+  --notch: 4.5px;
+  --rim: transparent calc(var(--notch) - .1px), rgb(21 23 28 / .2) var(--notch), rgb(21 23 28 / .2) calc(var(--notch) + .5px), transparent calc(var(--notch) + 1.1px);
+  position: relative;
+  filter: drop-shadow(0 .8px .8px rgb(21 23 28 / .1)) drop-shadow(0 7px 8px rgb(178 190 50 / .36)) drop-shadow(0 9px 12px rgb(21 23 28 / .07));
+}
+.cy-ticket::before, .cy-mini.is-task::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at var(--stub) 0, var(--rim)),
+    radial-gradient(circle at var(--stub) 100%, var(--rim)),
+    repeating-linear-gradient(rgb(21 23 28 / .42) 0 2.5px, transparent 2.5px 5px) calc(var(--stub) - .5px) 50% / 1px calc(100% - 14px) no-repeat,
+    linear-gradient(color-mix(in srgb, var(--lemon), #fff 16%), var(--lemon)) 0 0 / var(--stub) 100% no-repeat,
+    color-mix(in srgb, var(--lemon) 25%, #fff);
+  box-shadow: inset 0 0 0 1px rgb(21 23 28 / .13);
+  mask:
+    radial-gradient(circle at var(--stub) 0, transparent var(--notch), #000 calc(var(--notch) + .4px)),
+    radial-gradient(circle at var(--stub) 100%, transparent var(--notch), #000 calc(var(--notch) + .4px));
+  mask-composite: intersect;
+}
 .cy-ticket {
-  position:relative;z-index:2;grid-row:5;margin:3px 0;
-  display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;border-radius:8px;overflow:hidden;
-  background:#f5f8c4;color:#2b2f12;box-shadow:0 2px 5px #1b1f2726,inset 0 0 0 1px #d9df7c;
+  position: absolute;
+  inset: calc(3 * var(--hour) + 9px) 14px auto 7px;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding-right: 14px;
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: -.012em;
+  isolation: isolate;
 }
-.cy-ticket i {position:relative;align-self:stretch;display:grid;place-items:center;background:#e2ea52;border-right:1.5px dashed #a9b12f}
-.cy-ticket i::before {content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4b5014}
-.cy-ticket b {padding:0 10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cy-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin:14px 0 0;padding:0;list-style:none;font:400 clamp(12px,.95vw,14px)/1.35 var(--pg-sans);color:#d5dbe6}
-.cy-key li {display:flex;align-items:center;gap:8px;min-width:0}
-.cy-key li::before {content:"";flex:none;width:14px;height:10px;border-radius:3px;background:var(--k)}
-.cy-key .k-appt {--k:#59cfa2}
-.cy-key .k-hold {--k:repeating-linear-gradient(135deg,#a995ea 0 2px,#e8e2fb 2px 4px)}
-.cy-key .k-task {--k:#e2ea52}
-.cy-key .k-due::before {width:10px;height:12px;border-radius:0;background:#e2456a;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
-@media (max-width:420px) {.cy-key {grid-template-columns:1fr}}
+.cy-ticket i { flex: none; width: 20px; height: 20px; margin: 0 26px 0 12px; border: 1.5px solid rgb(52 58 0 / .8); border-radius: 50%; background: rgb(255 255 255 / .26); }
 
-/* Closing band */
-.ed-app[data-product="caly"] .ls-close .ls-vignette {background-image:url("/assets/landscape/practice-advisory.webp");background-position:50% 60%}
-.cy-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:10px}
-@media (forced-colors:active) {.cy-item,.cy-ticket,.cy-flag {border:1px solid CanvasText}}
-
-/* Motion 2.0 · Caly. Tokens come from /assets/v17/motion.css; the engine is /assets/v17/motion.js. */
-@media screen and (prefers-reduced-motion:no-preference) {
-  /* Opening: the landscape settles, the screen takes its place. Nothing is ever hidden. */
-  .ed-app[data-product="caly"] .ls-hero .ls-panorama {animation:cy-settle var(--m-show) var(--m-out) both}
-  .ed-app[data-product="caly"] .product-hero-screen {animation:cy-screen var(--m-draw) var(--m-out) both}
-  .ed-app[data-product="caly"] .ls-signatures > span {animation:cy-fact var(--m-enter) var(--m-out) backwards}
-  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(1) {animation-delay:380ms}
-  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(2) {animation-delay:450ms}
-  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(n+3) {animation-delay:510ms}
-
-  /* Arrival, once, when a block enters. Transitions live on .is-in only. */
-  .ed-app[data-product="caly"] :is(.ls-feature,.ed-specs,.ls-close).is-in :is(.ed-plate,.ls-feature-copy > *,.cy-item,.cy-ticket,.cy-flag,.cy-key li,.ed-specs > h2,.ed-specs > p,.ed-rows > div,.ls-intro > *,.cy-actions,.ls-close > .ed-proofs) {
-    transition:opacity var(--m-swap) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms)),transform var(--m-enter) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms));
-  }
-  /* A feature: the plate first, then the sentence that explains it */
-  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ed-plate {opacity:0;transform:translateY(24px) scale(.96)}
-  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > h2 {opacity:0;transform:translateY(16px)}
-  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > p {opacity:0;transform:translateY(10px)}
-  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > .ed-proofs {opacity:0}
-  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > h2 {--m-at:120ms}
-  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > p {--m-at:190ms}
-  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > .ed-proofs {--m-at:300ms}
-  /* The four objects are set on the grid one by one, each with its name in the key */
-  .ed-app[data-product="caly"] #objects.is-armed:not(.is-in) :is(.cy-item,.cy-ticket,.cy-flag) {opacity:0;transform:translateY(-8px)}
-  .ed-app[data-product="caly"] #objects.is-armed:not(.is-in) .cy-key li {opacity:0}
-  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-appt,.k-appt) {--m-at:420ms}
-  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-hold,.k-hold) {--m-at:560ms}
-  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-ticket,.k-task) {--m-at:700ms}
-  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-flag,.k-due) {--m-at:840ms}
-  /* The table of facts */
-  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) > h2 {opacity:0;transform:translateY(16px)}
-  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) > p,
-  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) .ed-rows > div {opacity:0;transform:translateY(10px)}
-  .ed-app[data-product="caly"] .ed-specs.is-armed > p {--m-at:70ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div {--m-at:140ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(2) {--m-d:70ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(3) {--m-d:130ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(4) {--m-d:180ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(5) {--m-d:220ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(6) {--m-d:250ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(7) {--m-d:275ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(8) {--m-d:295ms}
-  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(n+9) {--m-d:310ms}
-  /* The closing band */
-  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) .ls-intro > h2 {opacity:0;transform:translateY(16px)}
-  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) .ls-intro > p {opacity:0;transform:translateY(10px)}
-  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) :is(.cy-actions,.ls-close > .ed-proofs) {opacity:0}
-  .ed-app[data-product="caly"] .ls-close.is-armed .ls-intro > p {--m-at:70ms}
-  .ed-app[data-product="caly"] .ls-close.is-armed .cy-actions {--m-at:200ms}
-  .ed-app[data-product="caly"] .ls-close.is-armed > .ed-proofs {--m-at:260ms}
+/* The key: each object as the small tile it has in the app's lists. */
+.cy-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.375rem), 1fr)); gap: 14px 16px; margin-top: 36px; }
+.cy-key li { display: flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.012em; }
+.cy-mini { position: relative; flex: none; width: 34px; height: 32px; border-radius: 9px; isolation: isolate; }
+.is-appt { background: linear-gradient(color-mix(in srgb, var(--mint), #fff 14%), var(--mint)); box-shadow: inset 0 1px rgb(255 255 255 / .6), inset 0 -1px rgb(6 59 40 / .14), 0 2px 5px rgb(80 178 138 / .34); }
+.is-held {
+  background:
+    repeating-linear-gradient(45deg, rgb(31 11 92 / .62) 0 1px, transparent 1px 4.2px) 100% 0 / 8px 100% no-repeat,
+    linear-gradient(var(--violet), var(--violet)) 100% 0 / 8px 100% no-repeat,
+    color-mix(in srgb, var(--violet) 26%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 92%, var(--violet-ink));
 }
-@keyframes cy-settle {from {scale:1.035}}
-@keyframes cy-screen {from {translate:0 24px;scale:.96}}
-@keyframes cy-fact {from {opacity:0;translate:0 10px}}
-/* "View app screens" opens and closes with the site's disclosure recipe */
-@supports selector(details::details-content) and (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) and (interactivity:inert) {
-  @media screen and (prefers-reduced-motion:no-preference) {
-    .ed-app[data-product="caly"] .ed-proofs::details-content {display:flow-root;interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size 150ms cubic-bezier(.23,1,.32,1),opacity 90ms linear,content-visibility 150ms allow-discrete}
-    .ed-app[data-product="caly"] .ed-proofs[open]::details-content {block-size:auto;opacity:1;transition-duration:205ms,135ms,205ms}
-    .ed-app[data-product="caly"] .ed-proofs:not([open]) > :not(summary) {interactivity:inert}
+.cy-mini.is-task { --stub: 12px; --notch: 3px; filter: drop-shadow(0 1px 1px rgb(21 23 28 / .1)) drop-shadow(0 2px 3px rgb(168 180 40 / .3)); }
+.cy-mini.is-task::before { border-radius: 8px; }
+.is-due::before { content: ""; position: absolute; left: 13px; top: 9px; width: 11px; height: 14px; background: var(--rose-ink); clip-path: polygon(0 0, 30% 5%, 60% 12%, 100% 6%, 100% 58%, 60% 65%, 30% 57%, 14% 60%, 14% 100%, 0 100%); }
+
+/* What Caly does today: a grouped list. */
+.cy-today { padding-block: clamp(48px, 6vw, 80px) clamp(72px, 9vw, 128px); }
+.cy-facts { border-radius: var(--r-panel); background: var(--canvas); box-shadow: var(--panel); }
+.cy-facts { margin-top: 32px; padding-left: 20px; }
+.cy-facts div { padding: 13px 20px 13px 0; }
+.cy-facts div + div { border-top: 1px solid var(--line); }
+.cy-facts dt { color: var(--graphite); font-size: 1rem; }
+.cy-facts dd { font-size: 1rem; font-weight: 500; letter-spacing: -.008em; text-wrap: pretty; }
+
+/* Closing: laid out like the command bar, with the ink button at its end. */
+.cy-end { padding: 28px 24px; border-radius: 28px; background: var(--canvas); box-shadow: var(--panel); }
+.cy .cy-end h2 { font-size: min(10vw, clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem)); }
+.cy-end p { margin-top: 10px; }
+.cy-icon { width: 96px; margin-bottom: 22px; border-radius: 22.5%; box-shadow: 0 10px 22px rgb(27 36 64 / .16), 0 1px 3px rgb(27 36 64 / .12); }
+.cy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cy-end .cy-actions { margin-top: 26px; }
+.cy-end .cy-btn:not(.cy-ink) { box-shadow: inset 0 0 0 1px var(--rule), var(--key); }
+
+/* Footer */
+.cy-foot { padding-block: clamp(56px, 6vw, 80px) 44px; color: var(--secondary); font-size: 14px; }
+.cy-foot nav { display: flex; flex-wrap: wrap; gap: 12px 56px; margin-top: 20px; }
+.cy-foot strong { color: var(--ink); font-weight: 600; }
+.cy-foot nav ul { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.cy-foot li a { display: block; line-height: 44px; text-decoration: none; }
+.cy-foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cy-foot small { display: block; max-width: 76em; margin-top: 16px; font-size: 12px; line-height: 1.55; text-wrap: pretty; }
+.cy-ret { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+
+/* Lightbox: the device stays on the same cool light. */
+.cy-box { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 20px; border: 0; background: none; color: var(--graphite); overscroll-behavior: contain; }
+.cy-box[open] { display: grid; place-items: center; }
+.cy-box::backdrop { background: var(--sheet); }
+.cy-box figure { display: grid; justify-items: center; gap: 18px; margin: 0; }
+.cy-box img { max-width: min(100%, 1500px); max-height: calc(100dvh - 130px); width: auto; filter: drop-shadow(0 18px 28px rgb(27 36 64 / .2)); }
+.cy-box figcaption { max-width: 44em; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.cy-close { position: fixed; z-index: 1; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--canvas); box-shadow: var(--key); cursor: pointer; }
+.cy-close::before, .cy-close::after { content: ""; position: absolute; left: 15px; top: 21px; width: 14px; height: 2px; border-radius: 1px; background: var(--ink); rotate: 45deg; }
+.cy-close::after { rotate: -45deg; }
+.cy-zoom .cy-shot { cursor: zoom-in; }
+html:has(.cy-box[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+@media (min-width: 600px) {
+  :root { --pad: 40px; }
+  .cy-facts div { display: grid; grid-template-columns: minmax(130px, 26%) 1fr; gap: 20px; }
+  .cy-end { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 28px; padding: 32px; }
+  .cy-icon { margin: 0; }
+  .cy-actions { grid-column: 2; }
+  .cy-thumbs { gap: 24px; }
+  .cy-thumbs.is-tall, .cy-thumbs.is-mixed { max-width: 760px; }
+}
+
+/* Wide: the margin becomes the hour gutter and one line runs down the whole day. */
+@media (min-width: 960px) {
+  :root { --pad: 88px; --axis: 28px; }
+  .cy-top { padding-block: 20px; }
+
+  .cy-day::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 calc(var(--pad) - var(--axis));
+    width: 1px;
+    background: var(--rule);
   }
+  .cy-hour, .cy-now { margin-left: calc(-1 * var(--axis)); }
+  .cy-hour { justify-content: flex-end; height: 1px; margin: 0 calc(100% + var(--axis) + 11px) 0 calc(var(--axis) - var(--pad)); }
+  .cy-hour::after { display: none; }
+  .cy-feature::before { content: ""; position: absolute; inset: 0 0 auto calc(-1 * var(--axis)); height: 1px; background: var(--rule); }
+  .cy-now::before { margin-left: -4px; }
+  .cy-clock { position: absolute; right: calc(100% - var(--pad) + var(--axis) + 9px); margin: 0; }
+  .cy-more { margin-left: calc(-1 * var(--axis)); padding-left: var(--axis); }
+
+  .cy-feature, .cy-today { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .cy-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .cy-hour, .cy-more { grid-column: 1 / -1; }
+  .cy-feature > .cy-copy { grid-area: 2 / 1; margin-top: 56px; }
+  .cy-feature > .cy-visual { grid-area: 2 / 2 / span 2; margin-top: 64px; }
+  .cy-flip > .cy-copy { grid-column: 2; }
+  .cy-flip > .cy-visual { grid-column: 1; }
+  .cy-key { grid-area: 3 / 2; grid-template-columns: 1fr; align-self: start; }
+  #objects { grid-template-rows: auto auto 1fr; }
+
+  .cy-more { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); }
+  .cy-thumbs { margin-top: 0; }
+  .cy-facts { margin-top: 0; }
+
+  /* A short text beside a tall iPad: centred on it. */
+  #plan > .cy-copy { grid-row: 2 / span 2; align-self: center; margin-top: 64px; }
+
+  /* The two screens beside a tall iPad stand under its text. */
+  #overlaps { grid-template-rows: auto auto 1fr; }
+  #overlaps > .cy-more { grid-area: 3 / 1; display: block; }
+  #overlaps .cy-thumbs { margin-top: 18px; }
+
+  .cy-foot { display: grid; grid-template-columns: 1fr auto; }
+  .cy-foot nav { margin-top: 10px; }
+  .cy-foot small { grid-column: 1 / -1; }
+  .cy-ret { justify-self: start; align-self: start; }
+}
+
+@media (min-width: 1160px) {
+  .cy-end { grid-template-columns: auto 1fr auto; padding: 32px 36px; }
+  .cy-end .cy-actions { grid-column: auto; margin-top: 0; }
+}
+
+/* Motion: one arrival, small settlings, nothing that loops. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .cy-btn, .cy-studio, .cy-seg a { transition: background-color .15s, color .15s; }
+  .cy-mark-ring, .cy-mark-dot { transform-box: fill-box; transform-origin: 50% 50%; animation: cy-turn .35s cubic-bezier(.3, 0, .2, 1); }
+  .cy-mark-dot { animation-name: cy-beat; }
+  .cy-ipad, .cy-duo { animation: cy-rise .6s cubic-bezier(.2, .7, .2, 1); }
+  .cy-duo { --rise: 16px; animation-duration: .75s; }
+  .cy-box[open], .cy-box[open]::backdrop { animation: cy-fade .18s ease-out; }
+
+  @supports (animation-timeline: view()) {
+    .cy-feature > .cy-copy, .cy-feature > .cy-visual, .cy-more { animation: cy-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .cy-deadline, .cy-entry, .cy-ticket { animation: cy-land linear both; animation-timeline: view(); animation-range: entry 40% cover 26%; }
+    .cy-appt { animation-range: entry 40% cover 30%; }
+    .cy-held { animation-range: entry 40% cover 34%; }
+    .cy-ticket { animation-range: entry 40% cover 38%; }
+  }
+}
+@keyframes cy-turn { from { transform: rotate(-10deg); } }
+@keyframes cy-beat { from { transform: scale(1.28); } }
+@keyframes cy-rise { from { transform: translateY(var(--rise, 12px)); } }
+@keyframes cy-land { from { transform: translateY(-12px); } }
+@keyframes cy-fade { from { opacity: 0; } }
+
+@media (prefers-contrast: more) {
+  :root { --line: #A9AEBA; --rule: #8E94A2; --graphite: #3A3E48; --secondary: #3A3E48; }
+  body.cy::before { background: none; }
+}
+
+/* Shapes that rely on a fill keep an edge. The drawing keeps its own colours: they are its subject. */
+@media (forced-colors: active) {
+  .cy-grid, .cy-mini { color: var(--ink); forced-color-adjust: none; }
+  .cy-btn, .cy-chips li, .cy-tag, .cy-seg::before, .cy-seg [aria-current]::before, .cy-grid, .cy-clock, .cy-facts, .cy-end, .cy-close { border: 1px solid CanvasText; }
+  .cy-chips li::before, .cy-hour::after, .cy-now::before, .cy-now::after, .cy-close::before, .cy-close::after { background: CanvasText; }
 }

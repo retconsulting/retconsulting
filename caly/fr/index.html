@@ -1,27 +1,372 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#0b0b0b"><meta name="format-detection" content="telephone=no">
-<title>Caly · Un créneau pour chaque tâche.</title><meta name="description" content="Caly est un calendrier pour iPhone, iPad et Mac. Glissez une tâche dans un créneau libre et repérez les rendez-vous qui se chevauchent. En développement.">
-<link rel="canonical" href="https://retconsulting.be/caly/fr/">
-<link rel="alternate" hreflang="en" href="https://retconsulting.be/caly/"><link rel="alternate" hreflang="fr" href="https://retconsulting.be/caly/fr/"><link rel="alternate" hreflang="x-default" href="https://retconsulting.be/caly/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Caly by RET Consulting"><meta property="og:locale" content="fr_BE"><meta property="og:locale:alternate" content="en_GB"><meta property="og:title" content="Caly · Un créneau pour chaque tâche."><meta property="og:description" content="Caly est un calendrier pour iPhone, iPad et Mac. Glissez une tâche dans un créneau libre et repérez les rendez-vous qui se chevauchent. En développement."><meta property="og:url" content="https://retconsulting.be/caly/fr/"><meta property="og:image" content="https://retconsulting.be/caly/assets/img/og-fr.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/caly/assets/img/icon-64.png" type="image/png"><link rel="apple-touch-icon" href="/caly/assets/img/icon-180.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Caly","operatingSystem":"iOS 18 or later, macOS","applicationCategory":"Productivity","publisher":{"@type":"Organization","name":"RET Consulting SRL","url":"https://retconsulting.be/"}}</script>
-<link rel="preload" href="/assets/fonts/HedvigLettersSerif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20260805b1">
-<link rel="stylesheet" href="/assets/paysage/fonts.css?v=4">
-<link rel="stylesheet" href="/assets/paysage/tokens.css?v=4">
-<link rel="stylesheet" href="/assets/landscape/theme.css?v=11">
-<link rel="stylesheet" href="/assets/paysage/components.css?v=4">
-<link rel="stylesheet" href="/assets/paysage/edition.css?v=8">
-<link rel="stylesheet" href="/assets/paysage/products.css?v=11">
-<link rel="stylesheet" href="/assets/paysage/motion.css?v=11">
-<link rel="stylesheet" href="/assets/paysage/navigation-motion.css?v=11">
-<link rel="stylesheet" href="/assets/v17/motion.css?v=2">
-<link rel="stylesheet" href="/caly/assets/caly.css?v=3">
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'; worker-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F3F4F7">
+  <meta name="format-detection" content="telephone=no">
+  <title>Caly · Un créneau pour chaque tâche.</title>
+  <meta name="description" content="Caly est un calendrier pour iPhone, iPad et Mac. Glissez une tâche dans un créneau libre et repérez les rendez-vous qui se chevauchent. En développement.">
+  <link rel="canonical" href="https://retconsulting.be/caly/fr/">
+  <link rel="alternate" hreflang="en" href="https://retconsulting.be/caly/">
+  <link rel="alternate" hreflang="fr" href="https://retconsulting.be/caly/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://retconsulting.be/caly/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Caly by RET Consulting">
+  <meta property="og:locale" content="fr_BE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Caly · Un créneau pour chaque tâche.">
+  <meta property="og:description" content="Caly est un calendrier pour iPhone, iPad et Mac. Glissez une tâche dans un créneau libre et repérez les rendez-vous qui se chevauchent. En développement.">
+  <meta property="og:url" content="https://retconsulting.be/caly/fr/">
+  <meta property="og:image" content="https://retconsulting.be/caly/assets/img/og-fr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/caly/assets/img/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/caly/assets/img/icon-180.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Caly","operatingSystem":"iOS 18 or later, macOS","applicationCategory":"Productivity","publisher":{"@type":"Organization","name":"RET Consulting SRL","url":"https://retconsulting.be/"}}</script>
+  <link rel="stylesheet" href="/caly/assets/caly.css?v=4">
+  <script defer src="/caly/assets/caly.js?v=1"></script>
 </head>
-<body class="ls-home ed-app" data-product="caly"><a class="rc-skip" href="#main">Aller au contenu</a><header class="ls-header ed-appnav"><div class="ls-bar"><a class="ls-brand" href="/caly/fr/"><img src="/caly/assets/img/icon-64.png" width="26" height="26" alt="">Caly</a>
-    <a class="ed-back" href="/studio/fr/#work">RET Studio</a><nav aria-label="Langue"><span class="lang"><a href="/caly/" lang="en" hreflang="en">EN</a><a href="/caly/fr/" lang="fr" hreflang="fr" aria-current="page">FR</a></span></nav></div></header><main id="main"><section class="ls-hero"><img class="ls-panorama" src="/assets/landscape/practice-advisory.webp" alt="" fetchpriority="high"><div class="ls-hero-copy"><h1>Un créneau pour <br>chaque tâche.</h1><p>Un agenda pour iPhone, iPad et Mac. Glissez vos tâches dans les créneaux libres de la semaine, entre vos rendez-vous et les plages que vous avez réservées.</p><a class="ls-pill ls-light" href="#plan">Découvrir le calendrier</a></div><img class="product-hero-screen" src="/caly/assets/img/dev/hero-ipad-900.webp" srcset="/caly/assets/img/dev/hero-ipad-900.webp 1x, /caly/assets/img/dev/hero-ipad-1800.webp 2x" width="900" height="632" alt="Caly sur iPad&nbsp;: le mardi en vue Jour, avec les rendez-vous, les plages réservées et le carnet de tâches à droite." decoding="async"><div class="ls-signatures ed-facts"><span>iPhone, iPad et Mac</span><span>Compatible avec vos agendas</span><span>En développement</span></div></section><div class="ls-wrap ed-featurelist" id="features"><article class="ls-feature" id="plan"><div class="ed-plate product-plate" style="background-image:url(/assets/landscape/hautes-terres.webp)"><a class="pg-shot" href="/caly/assets/img/dev/day-ipadp-1400.webp"><img loading="lazy" src="/caly/assets/img/dev/day-ipadp-700.webp" srcset="/caly/assets/img/dev/day-ipadp-700.webp 1x, /caly/assets/img/dev/day-ipadp-1400.webp 2x" alt="Caly sur iPad, vue Jour&nbsp;: un ticket de tâche rangé dans une plage réservée, entre deux rendez-vous."></a></div><div class="ls-feature-copy"><h2>Glissez un ticket dans votre agenda.</h2><p>Chaque tâche prend la forme d’un ticket perforé. Déposez-le sur une plage réservée pour y planifier la tâche.</p></div></article><article class="ls-feature ls-reverse" id="objects"><div class="ed-plate " style="background-image:url(/assets/landscape/calendar.webp)"><div class="ed-window"><div class="ed-windowbar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><div class="ed-windowbody"><p class="ed-windowtitle">Dans la grille</p><div class="cy-grid" role="img" aria-label="Les quatre objets: Rendez-vous, Plage réservée, Séance de tâche, Échéance"><div class="cy-hours" aria-hidden="true"><span>00</span><span>08 h</span><span>09 h</span><span>10 h</span><span>11 h</span></div><div class="cy-day" aria-hidden="true"><div class="cy-flagrow"><span class="cy-flag">Épreuves à rendre</span></div><div class="cy-item cy-appt"><b>Café d’équipe</b><small>08:15 – 09:30</small></div><div class="cy-item cy-hold"><b>Esquisser les affiches</b><small>Réservé</small></div><div class="cy-ticket"><i></i><b>Choisir le papier</b></div></div></div><ul class="cy-key"><li class="k-appt">Rendez-vous</li><li class="k-hold">Plage réservée</li><li class="k-task">Séance de tâche</li><li class="k-due">Échéance</li></ul></div></div></div><div class="ls-feature-copy"><h2>Quatre objets, chacun sa forme.</h2><p>Un rendez-vous est un bloc de couleur. Une plage réservée a un bord hachuré. Une tâche garde son ticket. Le fanion indique la date limite sans bloquer de créneau.</p></div></article><article class="ls-feature" id="tasks"><div class="ed-plate product-plate" style="background-image:url(/assets/landscape/practice-learning.webp)"><a class="pg-shot" href="/caly/assets/img/dev/tasks-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/tasks-ipad-900.webp" srcset="/caly/assets/img/dev/tasks-ipad-900.webp 1x, /caly/assets/img/dev/tasks-ipad-1800.webp 2x" alt="Caly sur iPad, section Tâches&nbsp;: les vues à gauche, quatorze tickets à planifier au centre, les sept prochains jours à droite."></a></div><div class="ls-feature-copy"><h2>Une page entière pour les tâches.</h2><p>Six vues montrent les tâches à planifier et celles en retard. Touchez « Planifier » pour placer la tâche dans le premier créneau libre de la journée. La barre indique le créneau choisi et permet d’annuler.</p><details class="ed-proofs"><summary>Voir les captures</summary><div><figure><a class="pg-shot" href="/caly/assets/img/dev/planned-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/planned-ipad-1800.webp" alt="Caly sur iPad&nbsp;: une tâche vient d’être planifiée, et la barre du bas indique quand, avec Annuler et Voir dans l’agenda."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/today-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/today-ipad-1800.webp" alt="Caly sur iPad&nbsp;: la vue Aujourd’hui, avec les séances du jour, les retards et les tâches sans heure."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/columns-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/columns-ipad-1800.webp" alt="Caly sur iPad&nbsp;: une liste du carnet affichée en colonnes."></a></figure></div></details></div></article><article class="ls-feature ls-reverse" id="week"><div class="ed-plate product-plate" style="background-image:url(/assets/landscape/practice-studio.webp)"><a class="pg-shot" href="/caly/assets/img/dev/week-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/week-ipad-900.webp" srcset="/caly/assets/img/dev/week-ipad-900.webp 1x, /caly/assets/img/dev/week-ipad-1800.webp 2x" alt="Caly sur iPad&nbsp;: un ticket tenu au-dessus du vendredi, qui annonce le créneau où il serait posé."></a></div><div class="ls-feature-copy"><h2>Repérez les jours où il vous reste du temps.</h2><p>Les sept prochains jours s’affichent à côté de la liste, chacun avec le temps déjà pris et le temps encore libre. Déposez un ticket sur un jour&nbsp;: Caly le place au premier créneau libre.</p></div></article><article class="ls-feature" id="overlaps"><div class="ed-plate product-plate" style="background-image:url(/assets/landscape/horizon.webp)"><a class="pg-shot" href="/caly/assets/img/dev/overlaps-ipadp-1400.webp"><img loading="lazy" src="/caly/assets/img/dev/overlaps-ipadp-700.webp" srcset="/caly/assets/img/dev/overlaps-ipadp-700.webp 1x, /caly/assets/img/dev/overlaps-ipadp-1400.webp 2x" alt="Caly sur iPad, vue Semaine&nbsp;: des rendez-vous qui se chevauchent, côte à côte et en marches, avec les fanions d’échéance au-dessus des heures."></a></div><div class="ls-feature-copy"><h2>Des chevauchements qui restent lisibles.</h2><p>Quand des rendez-vous se chevauchent, Caly choisit le tracé qui laisse lire chaque titre en entier&nbsp;: côte à côte, en marches, en liste de noms ou en court résumé.</p><details class="ed-proofs"><summary>Voir les captures</summary><div><figure><a class="pg-shot" href="/caly/assets/img/dev/month-ipadp-1400.webp"><img loading="lazy" src="/caly/assets/img/dev/month-ipadp-1400.webp" alt="Caly sur iPad&nbsp;: la vue Mois, avec les journées entières en rubans."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/mac-week-2000.webp"><img loading="lazy" src="/caly/assets/img/dev/mac-week-2000.webp" alt="Caly sur Mac&nbsp;: la vue Semaine avec le carnet de tâches à droite."></a></figure></div></details></div></article><article class="ls-feature ls-reverse" id="devices"><div class="ed-plate product-plate" style="background-image:url(/assets/landscape/hautes-terres-portrait.webp)"><a class="pg-shot" href="/caly/assets/img/dev/duo-open-1500.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-open-760.webp" srcset="/caly/assets/img/dev/duo-open-760.webp 1x, /caly/assets/img/dev/duo-open-1500.webp 2x" alt="Caly sur un iPhone Duo ouvert&nbsp;: la vue Semaine, avec les tâches au-dessus des heures."></a></div><div class="ls-feature-copy"><h2>Sur iPhone, iPad, Mac et iPhone Duo.</h2><p>Trois jours sur un écran étroit, une semaine entière sur un écran large. Sur iPhone Duo, la lecture et la saisie continuent quand on plie ou déplie. Sur Mac, Caly ajoute les menus, les raccourcis clavier et l’impression.</p><details class="ed-proofs"><summary>Plus de captures</summary><div><figure><a class="pg-shot" href="/caly/assets/img/dev/duo-closed-760.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-closed-760.webp" alt="Caly sur un iPhone Duo fermé&nbsp;: les tâches à planifier, et la barre qui indique qu’une tâche est partie à aujourd’hui 10:30."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/duo-closed-home-760.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-closed-home-760.webp" alt="Caly sur un iPhone Duo fermé&nbsp;: la section Tâches, avec ses six vues et ses listes."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/duo-tasks-1500.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-tasks-1500.webp" alt="Caly sur un iPhone Duo ouvert&nbsp;: la section Tâches en deux colonnes."></a></figure></div></details></div></article><section class="ed-specs" id="today"><h2>Ce que Caly fait aujourd’hui.</h2><p>Aperçu de Caly en développement</p><dl class="ed-rows"><div><dt>État</dt><dd>En développement. Pas encore sur l’App Store.</dd></div><div><dt>Appareils</dt><dd>iPhone, iPad et Mac, y compris iPhone Duo.</dd></div><div><dt>Vues</dt><dd>Jour, Semaine, Mois, Année et Liste.</dd></div><div><dt>Vos agendas</dt><dd>Affiche les agendas iCloud, Google et Exchange déjà réglés sur votre appareil.</dd></div><div><dt>Annuler</dt><dd>Jusqu’à cinquante pas, dans l’agenda comme dans le carnet.</dd></div><div><dt>Accessibilité</dt><dd>Grands caractères, Réduire la transparence, Réduire les animations et actions VoiceOver.</dd></div><div><dt>Confidentialité</dt><dd>Aucun compte Caly, aucune publicité, aucun outil d’analyse tiers.</dd></div><div><dt>Compatibilité</dt><dd>iPhone et iPad, iOS 18 ou version ultérieure. Mac avec Mac Catalyst.</dd></div><div><dt>Langue</dt><dd>L’interface est en français.</dd></div></dl></section></div><section class="ls-close ls-block" id="availability"><div class="ls-intro"><h2>En développement</h2><p>Caly est une preuve de concept qui fonctionne. Aucune date de sortie n’est encore fixée.</p></div><div class="cy-actions"><a class="ls-pill" href="/studio/fr/">Retour à RET Studio</a><a class="ls-pill" href="/studio/fr/#work">Voir les autres apps</a></div><details class="ed-proofs"><summary>Voir les captures</summary><div><figure><a class="pg-shot" href="/caly/assets/img/dev/hero-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/hero-ipad-1800.webp" alt="Caly sur iPad&nbsp;: la vue Jour avec le carnet de tâches."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/tasks-ipad-1800.webp"><img loading="lazy" src="/caly/assets/img/dev/tasks-ipad-1800.webp" alt="Caly sur iPad&nbsp;: la section Tâches."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/duo-open-1500.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-open-1500.webp" alt="Caly sur un iPhone Duo ouvert&nbsp;: la vue Semaine."></a></figure><figure><a class="pg-shot" href="/caly/assets/img/dev/duo-closed-760.webp"><img loading="lazy" src="/caly/assets/img/dev/duo-closed-760.webp" alt="Caly sur un iPhone Duo fermé&nbsp;: les tâches à planifier."></a></figure></div></details><div class="ls-vignette" aria-hidden="true"></div></section></main><footer class="ed-footer"><div class="ls-wrap"><a class="ls-brand" href="/fr/"><img src="/assets/img/ret-mark.svg" width="26" height="26" alt="">RET Consulting</a><nav aria-label="Liens"><div><strong>Caly</strong><a href="/legal/fr/">Mentions légales</a><a href="/caly/">English</a></div><div><strong>RET Studio</strong><a href="/dials/fr/">Dials</a><a href="/dueday/fr/">dueday</a><a href="/emdee/fr/">Emdee</a><a href="/studio/fr/#work">Voir les apps du Studio</a></div></nav><small>© 2026 RET Consulting SRL. Les écrans montrent une semaine fictive. Apple, le logo Apple, iPhone, iPad, Mac et MacBook Air sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions. App Store est une marque de service d’Apple Inc.</small></div></footer><script defer src="/assets/v17/motion.js?v=3"></script><script defer src="/assets/paysage/gallery.js?v=11"></script></body>
+<body class="cy" data-close="Fermer">
+  <a class="cy-skip" href="#main">Aller au contenu</a>
+
+  <header class="cy-top cy-wrap">
+    <a class="cy-word" href="/caly/fr/" aria-label="Caly">
+      <svg class="cy-mark" viewBox="-350 -350 700 700" width="26" height="26" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cy-ring" gradientUnits="userSpaceOnUse" x1="0" y1="-342" x2="0" y2="342"><stop offset="0" stop-color="#FF9DB4"/><stop offset="1" stop-color="#F2577F"/></linearGradient>
+          <mask id="cy-span" maskUnits="userSpaceOnUse" x="-350" y="-350" width="700" height="700"><path d="M129,223.4 A258,258 0 0 1 -223.4,129" fill="none" stroke="#fff" stroke-width="168"/></mask>
+        </defs>
+        <g class="cy-mark-ring">
+          <path d="M191.7,172.6 A258,258 0 1 1 191.7,-172.6" fill="none" stroke="url(#cy-ring)" stroke-width="168" stroke-linecap="round"/>
+          <path d="M129,223.4 A258,258 0 0 1 -223.4,129" fill="none" stroke="#FFE4EB" stroke-width="168"/>
+          <path mask="url(#cy-span)" d="M-350,350 L350,-350 M-240,350 L350,-240 M-130,350 L350,-130 M-20,350 L350,-20 M90,350 L350,90" fill="none" stroke="#E2557A" stroke-width="44"/>
+        </g>
+        <circle class="cy-mark-dot" cx="268" cy="0" r="46" fill="#D81B45"/>
+      </svg>
+      <span aria-hidden="true">caly</span>
+    </a>
+    <a class="cy-studio" href="/studio/fr/#work">RET Studio</a>
+    <nav class="cy-seg" aria-label="Langue">
+      <a href="/caly/" lang="en" hreflang="en">EN</a>
+      <a href="/caly/fr/" lang="fr" hreflang="fr" aria-current="page">FR</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cy-hero cy-wrap">
+      <p class="cy-tag">En développement</p>
+      <h1><span class="cy-a">Un créneau pour</span> <span class="cy-b">chaque tâche.</span></h1>
+      <p class="cy-lead">Un agenda pour iPhone, iPad et Mac. Glissez vos tâches dans les créneaux libres de la semaine, entre vos rendez-vous et les plages que vous avez réservées.</p>
+      <div class="cy-start">
+        <a class="cy-btn cy-ink" href="#plan">Découvrir le calendrier</a>
+        <ul class="cy-chips">
+          <li style="--dot:var(--mint)">iPhone, iPad et Mac</li>
+          <li style="--dot:var(--violet)">Compatible avec vos agendas</li>
+          <li style="--dot:var(--azure)">Sans compte, sans publicité</li>
+        </ul>
+      </div>
+      <div class="cy-stage">
+        <a class="cy-shot cy-ipad" href="/caly/assets/img/dev/hero-ipad-1800.webp">
+          <img src="/caly/assets/img/dev/hero-ipad-900.webp"
+            srcset="/caly/assets/img/dev/hero-ipad-900.webp 900w, /caly/assets/img/dev/hero-ipad-1800.webp 1800w"
+            sizes="(min-width:1260px) 1056px, 88vw"
+            width="1800" height="1268"
+            alt="Caly sur iPad&nbsp;: le mardi en vue Jour, avec les rendez-vous, les plages réservées et le carnet de tâches à droite."
+            fetchpriority="high" decoding="async">
+        </a>
+        <a class="cy-shot cy-duo" href="/caly/assets/img/dev/duo-agenda-closed-760.webp">
+          <img src="/caly/assets/img/dev/duo-agenda-closed-380.webp"
+            srcset="/caly/assets/img/dev/duo-agenda-closed-380.webp 380w, /caly/assets/img/dev/duo-agenda-closed-760.webp 760w"
+            sizes="(min-width:1260px) 276px, 24vw"
+            width="760" height="1083"
+            alt="Caly sur un iPhone Duo fermé&nbsp;: trois jours, un ticket par jour, et les commandes dans la colonne de droite."
+            fetchpriority="high" decoding="async">
+        </a>
+      </div>
+    </section>
+
+    <div class="cy-day cy-wrap">
+      <article class="cy-feature" id="plan" style="--pool:var(--azure)">
+        <p class="cy-hour" aria-hidden="true">08 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Glissez un ticket</span> <span class="cy-b">dans votre agenda.</span></h2>
+          <p>Chaque tâche prend la forme d’un ticket perforé. Déposez-le sur une plage réservée pour y planifier la tâche.</p>
+        </div>
+        <div class="cy-visual cy-tall">
+          <a class="cy-shot" href="/caly/assets/img/dev/day-ipadp-1400.webp">
+            <img src="/caly/assets/img/dev/day-ipadp-700.webp"
+              srcset="/caly/assets/img/dev/day-ipadp-700.webp 700w, /caly/assets/img/dev/day-ipadp-1400.webp 1400w"
+              sizes="(min-width:900px) 424px, (min-width:560px) 400px, 82vw"
+              width="1400" height="1991"
+              alt="Caly sur iPad, vue Jour&nbsp;: un ticket de tâche rangé dans une plage réservée, entre deux rendez-vous."
+              loading="lazy" decoding="async">
+          </a>
+        </div>
+      </article>
+
+      <article class="cy-feature cy-flip" id="objects" style="--pool:var(--mint)">
+        <p class="cy-hour" aria-hidden="true">09 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Quatre objets,</span> <span class="cy-b">chacun sa forme.</span></h2>
+          <p>Un rendez-vous est un bloc de couleur. Une plage réservée a un bord hachuré. Une tâche garde son ticket. Le fanion indique la date limite sans bloquer de créneau.</p>
+        </div>
+        <div class="cy-visual cy-board" role="img" aria-label="Les quatre objets dans la grille&nbsp;: rendez-vous, plage réservée, séance de tâche et échéance">
+          <div class="cy-grid" aria-hidden="true">
+            <div class="cy-due">
+              <svg class="cy-flag" viewBox="0 0 12 14" focusable="false"><path d="M1.6 1.2v12M1.6 2.2c3-1.6 4.8 1.4 8.6 0v6c-3.8 1.4-5.6-1.6-8.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="cy-deadline"><svg viewBox="0 0 12 14" focusable="false"><path d="M.8 13V1.3C4.4-.4 6.900 2.800 11.200 1.200v7.300C6.900 10.100 4.400 7 2.300 8.200V13z" fill="currentColor"/></svg>Épreuves à rendre</span>
+            </div>
+            <div class="cy-hours">
+              <span>08 h</span>
+              <span>09 h</span>
+              <span>10 h</span>
+              <span>11 h</span>
+            </div>
+            <div class="cy-column">
+              <div class="cy-entry cy-appt"><b>Café d’équipe</b><small>08:15 – 09:30</small></div>
+              <div class="cy-entry cy-held"><b>Esquisser les affiches</b><small>Réservé</small></div>
+              <div class="cy-ticket"><i></i><b>Choisir le papier</b></div>
+            </div>
+          </div>
+        </div>
+        <ul class="cy-key">
+          <li><i class="cy-mini is-appt" aria-hidden="true"></i>Rendez-vous</li>
+          <li><i class="cy-mini is-held" aria-hidden="true"></i>Plage réservée</li>
+          <li><i class="cy-mini is-task" aria-hidden="true"></i>Séance de tâche</li>
+          <li><i class="cy-mini is-due" aria-hidden="true"></i>Échéance</li>
+        </ul>
+      </article>
+
+      <article class="cy-feature" id="tasks" style="--pool:var(--lemon)">
+        <p class="cy-hour" aria-hidden="true">10 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Une page entière</span> <span class="cy-b">pour les tâches.</span></h2>
+          <p>Six vues montrent les tâches à planifier et celles en retard. Touchez «&nbsp;Planifier&nbsp;» pour placer la tâche dans le premier créneau libre de la journée. La barre indique le créneau choisi et permet d’annuler.</p>
+        </div>
+        <div class="cy-visual">
+          <a class="cy-shot" href="/caly/assets/img/dev/tasks-ipad-1800.webp">
+            <img src="/caly/assets/img/dev/tasks-ipad-900.webp"
+              srcset="/caly/assets/img/dev/tasks-ipad-900.webp 900w, /caly/assets/img/dev/tasks-ipad-1800.webp 1800w"
+              sizes="(min-width:1260px) 700px, (min-width:900px) 56vw, 92vw"
+              width="1800" height="1268"
+              alt="Caly sur iPad, section Tâches&nbsp;: les vues à gauche, quatorze tickets à planifier au centre, les sept prochains jours à droite."
+              loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="cy-more">
+          <h3>Autres écrans</h3>
+          <ul class="cy-thumbs is-wide">
+            <li style="--r:1.4196">
+              <a class="cy-shot" href="/caly/assets/img/dev/planned-ipad-1800.webp">
+                <img src="/caly/assets/img/dev/planned-ipad-1800.webp"
+                  width="1800" height="1268"
+                  alt="Caly sur iPad&nbsp;: une tâche vient d’être planifiée, et la barre du bas indique quand, avec Annuler et Voir dans l’agenda."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Tâche planifiée</span>
+            </li>
+            <li style="--r:1.4196">
+              <a class="cy-shot" href="/caly/assets/img/dev/today-ipad-1800.webp">
+                <img src="/caly/assets/img/dev/today-ipad-1800.webp"
+                  width="1800" height="1268"
+                  alt="Caly sur iPad&nbsp;: la vue Aujourd’hui, avec les séances du jour, les retards et les tâches sans heure."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Aujourd’hui</span>
+            </li>
+            <li style="--r:1.4196">
+              <a class="cy-shot" href="/caly/assets/img/dev/columns-ipad-1800.webp">
+                <img src="/caly/assets/img/dev/columns-ipad-1800.webp"
+                  width="1800" height="1268"
+                  alt="Caly sur iPad&nbsp;: une liste du carnet affichée en colonnes."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Une liste en colonnes</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cy-feature cy-flip" id="week" style="--pool:var(--violet)">
+        <p class="cy-hour" aria-hidden="true">11 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Repérez les jours</span> <span class="cy-b">où il vous reste du temps.</span></h2>
+          <p>Les sept prochains jours s’affichent à côté de la liste, chacun avec le temps déjà pris et le temps encore libre. Déposez un ticket sur un jour&nbsp;: Caly le place au premier créneau libre.</p>
+        </div>
+        <div class="cy-visual">
+          <a class="cy-shot" href="/caly/assets/img/dev/week-ipad-1800.webp">
+            <img src="/caly/assets/img/dev/week-ipad-900.webp"
+              srcset="/caly/assets/img/dev/week-ipad-900.webp 900w, /caly/assets/img/dev/week-ipad-1800.webp 1800w"
+              sizes="(min-width:1260px) 700px, (min-width:900px) 56vw, 92vw"
+              width="1800" height="1268"
+              alt="Caly sur iPad&nbsp;: un ticket tenu au-dessus du vendredi, qui annonce le créneau où il serait posé."
+              loading="lazy" decoding="async">
+          </a>
+        </div>
+      </article>
+
+      <article class="cy-feature" id="overlaps" style="--pool:var(--peach)">
+        <p class="cy-hour" aria-hidden="true">12 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Des chevauchements</span> <span class="cy-b">qui restent lisibles.</span></h2>
+          <p>Quand des rendez-vous se chevauchent, Caly choisit le tracé qui laisse lire chaque titre en entier&nbsp;: côte à côte, en marches, en liste de noms ou en court résumé.</p>
+        </div>
+        <div class="cy-visual cy-tall">
+          <a class="cy-shot" href="/caly/assets/img/dev/overlaps-ipadp-1400.webp">
+            <img src="/caly/assets/img/dev/overlaps-ipadp-700.webp"
+              srcset="/caly/assets/img/dev/overlaps-ipadp-700.webp 700w, /caly/assets/img/dev/overlaps-ipadp-1400.webp 1400w"
+              sizes="(min-width:900px) 424px, (min-width:560px) 400px, 82vw"
+              width="1400" height="1991"
+              alt="Caly sur iPad, vue Semaine&nbsp;: des rendez-vous qui se chevauchent, côte à côte et en marches, avec les fanions d’échéance au-dessus des heures."
+              loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="cy-more">
+          <h3>Autres écrans</h3>
+          <ul class="cy-thumbs is-mixed">
+            <li style="--r:0.7032">
+              <a class="cy-shot" href="/caly/assets/img/dev/month-ipadp-1400.webp">
+                <img src="/caly/assets/img/dev/month-ipadp-1400.webp"
+                  width="1400" height="1991"
+                  alt="Caly sur iPad&nbsp;: la vue Mois, avec les journées entières en rubans."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Mois</span>
+            </li>
+            <li style="--r:1.2845">
+              <a class="cy-shot" href="/caly/assets/img/dev/mac-week-2000.webp">
+                <img src="/caly/assets/img/dev/mac-week-2000.webp"
+                  width="2000" height="1557"
+                  alt="Caly sur Mac&nbsp;: la vue Semaine avec le carnet de tâches à droite."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Semaine sur Mac</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cy-feature cy-flip" id="devices" style="--pool:var(--rose)">
+        <p class="cy-hour" aria-hidden="true">13 h</p>
+        <div class="cy-copy">
+          <h2><span class="cy-a">Sur iPhone, iPad, Mac</span> <span class="cy-b">et iPhone Duo.</span></h2>
+          <p>Trois jours sur un écran étroit, une semaine entière sur un écran large. Sur iPhone Duo, la lecture et la saisie continuent quand on plie ou déplie. Fermé, les commandes se rangent dans la colonne du système, au bord de l’écran. Entrouvert et posé sur une table, l’agenda prend la page du haut et le carnet de tâches celle du bas. Sur Mac, Caly ajoute les menus, les raccourcis clavier et l’impression.</p>
+        </div>
+        <div class="cy-visual cy-pair">
+          <a class="cy-shot cy-open" href="/caly/assets/img/dev/duo-open-1500.webp">
+            <img src="/caly/assets/img/dev/duo-open-760.webp"
+              srcset="/caly/assets/img/dev/duo-open-760.webp 760w, /caly/assets/img/dev/duo-open-1500.webp 1500w"
+              sizes="(min-width:1360px) 428px, (min-width:960px) 32vw, 60vw"
+              width="1500" height="1073"
+              alt="Caly sur un iPhone Duo ouvert&nbsp;: la vue Semaine, avec les tâches au-dessus des heures et les commandes dans la colonne de droite."
+              loading="lazy" decoding="async">
+          </a>
+          <img class="cy-closed" src="/caly/assets/img/dev/duo-agenda-closed-380.webp"
+            srcset="/caly/assets/img/dev/duo-agenda-closed-380.webp 380w, /caly/assets/img/dev/duo-agenda-closed-760.webp 760w"
+            sizes="(min-width:1360px) 215px, (min-width:960px) 16vw, 30vw"
+            width="760" height="1083"
+            alt=""
+            loading="lazy" decoding="async">
+        </div>
+        <div class="cy-more">
+          <h3>Autres écrans</h3>
+          <ul class="cy-thumbs is-tall">
+            <li style="--r:0.7153">
+              <a class="cy-shot" href="/caly/assets/img/dev/duo-tabletop-1073.webp">
+                <img src="/caly/assets/img/dev/duo-tabletop-544.webp"
+                  srcset="/caly/assets/img/dev/duo-tabletop-544.webp 544w, /caly/assets/img/dev/duo-tabletop-1073.webp 1073w"
+                  sizes="(min-width:900px) 215px, 30vw"
+                  width="1073" height="1500"
+                  alt="Caly sur un iPhone Duo entrouvert, posé sur une table&nbsp;: l’agenda sur la page du haut, le carnet de tâches sur celle du bas."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Entrouvert, posé sur une table</span>
+            </li>
+            <li style="--r:0.7018">
+              <a class="cy-shot" href="/caly/assets/img/dev/duo-month-closed-760.webp">
+                <img src="/caly/assets/img/dev/duo-month-closed-760.webp"
+                  width="760" height="1083"
+                  alt="Caly sur un iPhone Duo fermé&nbsp;: la vue Mois."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Mois, fermé</span>
+            </li>
+            <li style="--r:0.7018">
+              <a class="cy-shot" href="/caly/assets/img/dev/duo-event-closed-760.webp">
+                <img src="/caly/assets/img/dev/duo-event-closed-760.webp"
+                  width="760" height="1083"
+                  alt="Caly sur un iPhone Duo fermé&nbsp;: la fiche du rendez-vous «&nbsp;Café d’équipe&nbsp;»."
+                  loading="lazy" decoding="async">
+              </a>
+              <span class="cy-cap">Un rendez-vous, fermé</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="cy-now" aria-hidden="true"><span class="cy-clock" hidden></span></div>
+    </div>
+
+    <section class="cy-today cy-wrap" id="today">
+      <div class="cy-copy">
+        <h2><span class="cy-a">Ce que Caly fait</span> <span class="cy-b">aujourd’hui.</span></h2>
+        <p>Aperçu de Caly en développement</p>
+      </div>
+      <dl class="cy-facts">
+        <div><dt>État</dt><dd>En développement. Pas encore sur l’App Store.</dd></div>
+        <div><dt>Appareils</dt><dd>iPhone, iPad et Mac, y compris iPhone Duo.</dd></div>
+        <div><dt>Vues</dt><dd>Jour, Semaine, Mois, Année et Liste.</dd></div>
+        <div><dt>Vos agendas</dt><dd>Affiche les agendas iCloud, Google et Exchange déjà réglés sur votre appareil.</dd></div>
+        <div><dt>Annuler</dt><dd>Jusqu’à cinquante pas, dans l’agenda comme dans le carnet.</dd></div>
+        <div><dt>Accessibilité</dt><dd>Grands caractères, Réduire la transparence, Réduire les animations et actions VoiceOver.</dd></div>
+        <div><dt>Confidentialité</dt><dd>Aucun compte Caly, aucune publicité, aucun outil d’analyse tiers.</dd></div>
+        <div><dt>Compatibilité</dt><dd>iPhone et iPad, iOS 18 ou version ultérieure. Mac avec Mac Catalyst.</dd></div>
+        <div><dt>Langue</dt><dd>L’interface est en français.</dd></div>
+      </dl>
+    </section>
+
+    <section class="cy-wrap" id="availability">
+      <div class="cy-end">
+        <img class="cy-icon" src="/caly/assets/img/icon-180.png" width="180" height="180" alt="" loading="lazy" decoding="async">
+        <div class="cy-copy">
+          <h2><span class="cy-a">En développement</span></h2>
+          <p>Caly est une preuve de concept qui fonctionne. Aucune date de sortie n’est encore fixée.</p>
+        </div>
+        <p class="cy-actions">
+          <a class="cy-btn cy-ink" href="/studio/fr/">Retour à RET Studio</a>
+          <a class="cy-btn" href="/studio/fr/#work">Voir les autres apps</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cy-foot cy-wrap">
+    <a class="cy-ret" href="/fr/"><img src="/assets/img/ret-mark.svg" width="26" height="26" alt="">RET Consulting</a>
+    <nav aria-label="Liens">
+      <div>
+        <strong>Caly</strong>
+        <ul>
+          <li><a href="/legal/fr/">Mentions légales</a></li>
+          <li><a href="/caly/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>RET Studio</strong>
+        <ul>
+          <li><a href="/dials/fr/">Dials</a></li>
+          <li><a href="/dueday/fr/">dueday</a></li>
+          <li><a href="/emdee/fr/">Emdee</a></li>
+          <li><a href="/studio/fr/#work">Voir les apps du Studio</a></li>
+        </ul>
+      </div>
+    </nav>
+    <small>© 2026 RET Consulting SRL. Les écrans montrent une semaine fictive. Apple, le logo Apple, iPhone, iPad, Mac et MacBook Air sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions. App Store est une marque de service d’Apple Inc.</small>
+  </footer>
+</body>
 </html>
