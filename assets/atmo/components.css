@@ -1,19 +1,6 @@
-/* RET Consulting - Atmospheric Utility - Component CSS
-   Ported verbatim from the React sources in ../Atmospheric/components
-   (see _spec/CONTRACT.md section 4). Do not restyle, reorder or "improve"
-   ported rules. Permitted deviations are documented inline where they occur. */
 
-/* ---- core/Button.jsx (DS v0.3 control revision) ----
-   Re-ported after v0.3 rebuilt every control to one grammar. What changed
-   here: secondary is now white + hairline + --elev-line rather than a grey
-   fill, and it is the DS's default look for any non-primary action; outline
-   is kept for tonal surfaces (this site uses it inside the ink panels);
-   subtle takes over the old tonal fill; gap 8 -> 7, standard padding 16 ->
-   15, compact 12 -> 11, large font 16 -> 15, press 0.98 -> 0.985, disabled
-   .45 -> .42, plus letter-spacing and the authored focus ring.
-   The action / action-soft variants are ported but unused: the azure ramp is
-   opt-in and nothing on this site is a conversion or commitment action in the
-   DS's sense. */
+
+
 .au-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:var(--radius-control);font-family:var(--font-sans);font-weight:550;letter-spacing:-.005em;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background var(--motion-fast) var(--ease-standard),border-color var(--motion-fast) var(--ease-standard),box-shadow var(--motion-fast) var(--ease-standard),transform var(--motion-fast) var(--ease-standard)}
 .au-btn:active:not(:disabled){transform:scale(.985)}
 .au-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
@@ -50,16 +37,7 @@ a.au-btn:hover{text-decoration:none}
 a.au-btn--primary:hover{color:var(--text-on-signal)}
 a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 
-/* ---- core/Badge.jsx (DS v0.3: one chip geometry) ----
-   v0.3 gave Badge and Tag a single shared chip: fixed 20px height, radius
-   --radius-chip (7px, was the full pill), 12px/600, 7px side padding, and
-   dedicated --chip-* surfaces that stay legible on white, tonal and selected
-   surfaces alike instead of aliasing a --surface token. Badge carries state,
-   Tag carries category, and they can no longer drift apart.
-   The shared .au-chip base is kept as its own class, exactly as the DS has
-   it, because the site now carries both primitives: Badge for state, Tag for
-   category. .au-badge remains an alias of the base so existing state chips
-   need no markup change. */
+
 .au-chip,.au-badge{display:inline-flex;width:fit-content;align-self:flex-start;align-items:center;gap:5px;height:20px;padding:0 7px;border:1px solid transparent;border-radius:var(--radius-chip);font:600 12px/1 var(--font-sans);letter-spacing:-.002em}
 .au-chip--pill,.au-badge--pill{border-radius:var(--radius-full);padding:0 9px}
 .au-chip--lg,.au-badge--lg{height:24px;padding:0 9px;font-size:13px}
@@ -74,11 +52,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-badge__dot,.au-chip__dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .au-badge svg,.au-chip svg{width:13px;height:13px;flex:none}
 
-/* ---- core/Tag.jsx ----
-   Content classification, on the same chip geometry as Badge. One hue is one
-   category, four hues maximum in any one grouping. The three practice hues
-   are locked to their silk family by the token file, so a tag and a field
-   describing the same service can never disagree. */
+
 .au-tag--neutral{background:var(--chip-bg);color:var(--tag-neutral-fg);border-color:var(--chip-border)}
 .au-tag--pink{background:var(--tag-pink-bg);color:var(--tag-pink-fg)}
 .au-tag--blue{background:var(--tag-blue-bg);color:var(--tag-blue-fg)}
@@ -96,7 +70,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
    a single-line pill. */
 .au-badge{white-space:nowrap}
 
-/* ---- core/Card.jsx ---- */
+
 .au-card{background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:var(--pad-card);display:flex;flex-direction:column;gap:var(--space-3)}
 .au-card--tonal{background:var(--surface-subtle);border-color:transparent}
 .au-card--interactive{cursor:pointer;transition:border-color var(--motion-fast) var(--ease-standard),background var(--motion-fast) var(--ease-standard)}
@@ -109,7 +83,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-card__body{font:var(--body-sm-weight) var(--body-sm-size)/var(--body-sm-line) var(--font-sans);color:var(--text-secondary)}
 .au-card__actions{display:flex;gap:8px;margin-top:auto;padding-top:var(--space-2)}
 
-/* ---- forms/Input.jsx (FIELD_CSS) ---- */
+
 .au-field{display:flex;flex-direction:column;gap:6px;font-family:var(--font-sans)}
 .au-field__label{font:var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans);color:var(--text-primary)}
 .au-field__help{font:var(--meta-weight) var(--meta-size)/var(--meta-line) var(--font-sans);color:var(--text-secondary)}
@@ -122,11 +96,11 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-field__input::placeholder{color:var(--text-tertiary)}
 .au-field__affix{color:var(--text-tertiary);display:flex;flex:none}
 
-/* ---- forms/Select.jsx ---- */
+
 .au-select{appearance:none;-webkit-appearance:none;flex:1;border:0;outline:0;background:transparent;font:var(--body-sm-weight) 14px/20px var(--font-sans);color:var(--text-primary);cursor:pointer}
 .au-select-chev{flex:none;color:var(--text-tertiary);pointer-events:none;margin-left:-4px}
 
-/* ---- structure/Table.jsx ---- */
+
 .au-table{width:100%;border-collapse:collapse;background:var(--surface);font-family:var(--font-sans)}
 .au-table--bounded{border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
 .au-table table{width:100%;border-collapse:collapse}
@@ -138,7 +112,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-table tbody tr{transition:background var(--motion-fast) var(--ease-standard)}
 .au-table tbody tr:hover{background:var(--surface-subtle)}
 
-/* ---- feedback/InlineMessage.jsx (MSG_CSS) ---- */
+
 .au-msg{display:flex;gap:10px;padding:12px 14px;border-radius:var(--radius-control);font-family:var(--font-sans);align-items:flex-start}
 .au-msg__icon{flex:none;margin-top:1px}
 .au-msg__body{flex:1;display:flex;flex-direction:column;gap:2px}
@@ -151,25 +125,12 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-msg--success{background:var(--success-soft);color:var(--success-strong)}
 .au-msg--neutral{background:var(--surface-subtle);color:var(--text-primary)}
 
-/* ---- patterns/GradientCard.jsx (tile + gradient-card selectors) ----
-   Deviation (CONTRACT §4): the GRAIN constant is interpolated via ${GRAIN} in the JS
-   source; here it is inlined as its literal, unescaped data-URI value. */
+
 .au-tile{position:relative;border-radius:var(--radius-card);overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;container-type:inline-size}
 .au-tile--square{aspect-ratio:1}
 .au-tile--wide{aspect-ratio:16/10}
 .au-tile--tall{aspect-ratio:4/5}
-/* ---- atmosphere/SilkField.jsx (DS v0.2) -------------------------------
-   Ported from the component's CSS constant, layer for layer and value for
-   value: base -> ribbon A (light) -> ribbon B (light + fold shade) -> bloom
-   -> grain. Blur lives in the field only, never on content, and no layer
-   uses a blend mode except grain. Deviation from the source: the halftone
-   and veil layers are not ported, and the field is applied directly to the
-   host element rather than nested as its own absolutely-positioned box, so
-   the static markup carries five spans instead of a wrapper plus five.
-   The halftone variant is deliberately absent: the DS allows one per view
-   and nothing on this site has earned it yet.
-   data-palette resolves the five stops from the service mapping, so no page
-   hand-picks a hue: Advisory = jade, Studio = blossom, Upskilling = iris. */
+
 .au-silk{position:relative;overflow:hidden;isolation:isolate;background:var(--sk-5)}
 .au-silk[data-palette="advisory"]{--sk-1:var(--silk-advisory-1);--sk-2:var(--silk-advisory-2);--sk-3:var(--silk-advisory-3);--sk-4:var(--silk-advisory-4);--sk-5:var(--silk-advisory-5)}
 .au-silk[data-palette="studio"]{--sk-1:var(--silk-studio-1);--sk-2:var(--silk-studio-2);--sk-3:var(--silk-studio-3);--sk-4:var(--silk-studio-4);--sk-5:var(--silk-studio-5)}
@@ -208,11 +169,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-silk--aurora .au-silk__rib--a{opacity:.72}
 .au-silk--aurora .au-silk__rib--b{opacity:.5}
 .au-silk--aurora .au-silk__bloom{background:radial-gradient(46% 54% at var(--sk-bx,68%) var(--sk-by,44%), rgba(255,255,255,.78) 0%, rgba(255,255,255,.3) 36%, rgba(255,255,255,0) 76%)}
-/* halftone: the masked dot screen. Ported from SilkField.jsx verbatim, layer
-   and value. It was left out of the first port because nothing had earned it;
-   the DS reserves it for one editorial moment per view, and the long-form
-   article is that moment. The dots layer sits between bloom and grain, which
-   is the order the source declares. */
+
 .au-silk__dots{inset:0;background-image:var(--tex-halftone);background-size:var(--tex-halftone-size) var(--tex-halftone-size);mix-blend-mode:multiply;opacity:.42;
   -webkit-mask-image:radial-gradient(104% 104% at 54% 34%, rgba(0,0,0,1) 14%, rgba(0,0,0,0) 68%);
   mask-image:radial-gradient(104% 104% at 54% 34%, rgba(0,0,0,1) 14%, rgba(0,0,0,0) 68%)}
@@ -236,7 +193,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-gcard__body{font:400 14px/20px var(--font-sans);color:var(--text-secondary);max-width:46ch}
 .au-gcard__text{display:flex;flex-direction:column;gap:4px}
 
-/* ---- patterns/ChromaticShowcase.jsx ---- */
+
 .au-cff{background:var(--surface);border:1px solid var(--border-subtle);border-radius:var(--radius-panel);padding:16px;font-family:var(--font-sans)}
 /* v0.2 rebuilt this on SilkField: the hand-rolled __atmo blur is gone, the
    field is a silk field carrying a __stage, and the focal card takes the
@@ -251,7 +208,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-cff__action{margin-top:8px;align-self:flex-start}
 @media (prefers-reduced-transparency:reduce){.au-cff__echo{display:none}}
 
-/* ---- patterns/MediaStoryCard.jsx ---- */
+
 .au-story{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--surface);border:1px solid var(--border-subtle);font-family:var(--font-sans);cursor:pointer;display:flex;flex-direction:column;transition:border-color var(--motion-fast) var(--ease-standard)}
 .au-story:hover{border-color:var(--border-strong)}
 .au-story__media{position:relative;aspect-ratio:16/10;background:var(--surface-strong);overflow:hidden}
@@ -265,16 +222,7 @@ a.au-btn--outline:hover,a.au-btn--secondary:hover{color:var(--text-primary)}
 .au-story__body{font:400 14px/20px var(--font-sans);color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .au-story__caption{font:var(--meta-weight) var(--meta-size)/var(--meta-line) var(--font-sans);color:var(--text-tertiary);padding-top:4px}
 
-/* ---- structure/SettingsGroup.jsx (SettingsGroup + SettingsRow) ---------
-   Ported from the component's CSS constant, rule for rule and value for
-   value, like SilkField before it. Nothing is site-specific in here; the
-   page-level grid that arranges several groups lives in site.css.
-   Two rules from the source are deliberately kept even though nothing on
-   this site uses them yet, so a future re-vendoring diffs clean:
-   `.au-row--nav` (navigational rows) and `.au-row__chev`.
-   The divider is drawn as a ::before inset to 52px, which is what aligns
-   it with the text column rather than the icon; `.au-row--noicon` pulls it
-   back to 20px for iconless groups. */
+
 .au-set{background:var(--surface-subtle);border-radius:var(--radius-card);overflow:hidden;font-family:var(--font-sans)}
 .au-set__title{font:var(--label-weight) var(--label-size)/var(--label-line) var(--font-sans);color:var(--text-secondary);padding:16px 20px 8px}
 .au-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:16px 20px;background:transparent;width:100%;border:0;text-align:left;font-family:var(--font-sans);position:relative}

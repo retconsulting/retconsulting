@@ -1,0 +1,25 @@
+/* Accueil uniquement. La rotation reste indépendante de l’échange des icônes. */
+#practices .brief .task-cursor{width:clamp(15px,2.1cqw,26px);height:auto;color:var(--cq-action);left:0;top:0;transform:scaleX(-1);filter:drop-shadow(0 1px 2px #1724532b)}
+@keyframes studio-sway{from{rotate:-3.5deg}to{rotate:3.5deg}}
+@media(prefers-reduced-motion:no-preference){
+ #practices .studio-example img.app{animation:studio-sway 1.9s ease-in-out infinite alternate!important}
+ #practices .studio-example img.app2{animation-delay:-1.35s!important;animation-duration:2.2s!important}
+ #practices .studio-example img.app3{animation-delay:-2.6s!important;animation-duration:2.05s!important}
+ #practices[data-paused] .studio-example img.app{animation-play-state:paused!important}
+}
+/* Dépoli pleine largeur. Le fondu de 81 px du prototype ne concerne pas ce mode. */
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ @media not all and (forced-colors:active){
+  html[data-page=home] .topbar{background:none;isolation:isolate;border-color:transparent}
+  html[data-page=home] .topbar:before{
+   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+   background:color-mix(in srgb,var(--cq-paper) 49%,transparent);
+   -webkit-backdrop-filter:blur(27px) saturate(145%);backdrop-filter:blur(27px) saturate(145%);
+   box-shadow:inset 0 0 0 1px #8e99a329,0 5px 22px #19234608
+  }
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ html[data-page=home] .topbar{background:var(--cq-paper)}
+ html[data-page=home] .topbar:before{display:none}
+}

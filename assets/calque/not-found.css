@@ -1,0 +1,29 @@
+.lost{
+ display:flex; flex-direction:column; align-items:center; justify-content:center;
+ min-height:clamp(520px,72svh,780px); padding-block:clamp(56px,8vh,108px); text-align:center;
+}
+.lost-mark{width:min(360px,78%);height:auto;color:var(--cq-ink);margin-bottom:36px}
+.lost-needle{transform-origin:70px 70px;transform:rotate(38deg)}
+@media(prefers-reduced-motion:no-preference){
+ .lost-needle{animation:orient 1.65s cubic-bezier(.36,0,.24,1) both}
+ @keyframes orient{0%{transform:rotate(-60deg)}48%{transform:rotate(54deg)}74%{transform:rotate(32deg)}100%{transform:rotate(38deg)}}
+}
+.lost h1{font-family:var(--cq-font-title);letter-spacing:-.05em;line-height:1.08;margin:0}
+.lost p{margin:18px 0 32px;color:var(--cq-muted);line-height:1.6;text-wrap:balance}
+.cq-root .lost .cq-btn{border-radius:999px;min-height:48px;padding-inline:24px;display:inline-flex;align-items:center;gap:10px}
+.lost .cq-btn svg{width:18px;height:18px}
+.lost nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px clamp(12px,3vw,36px);margin-top:40px;padding-top:16px;border-top:1px solid var(--cq-line-soft)}
+.lost nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--cq-ink);font-weight:550}
+.lost nav a:hover{color:var(--cq-action);text-decoration:underline;text-underline-offset:4px}
+.lost nav svg{width:20px;height:20px;color:var(--cq-action)}
+@layer resets{
+ body .lost nav a{font-size:var(--ret-small)!important}
+ body .lost h1{font-size:clamp(1.95rem,4.4vw,3.625rem)!important}
+}
+@media(max-width:520px){
+ .lost nav a{gap:4px}
+ .lost nav svg{width:16px;height:16px}
+ .lost-mark{margin-bottom:28px}
+ .lost nav{margin-top:32px}
+}
+

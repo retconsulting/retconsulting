@@ -1,0 +1,6 @@
+@layer geometry {
+.v17-page .vp-rail .cx-certs {width:100%}
+@media (max-width:640px) {.v17-page .vp-rail .cx-certs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}}
+@media (min-width:861px) {.v17-page .vp-partner {grid-template-columns:minmax(0,1fr) auto}.v17-page .vp-partner-cta {align-self:center;justify-self:end}.v17-page .vp-partner-cta .vp-actions {margin-top:0}}
+
+}

@@ -1,0 +1,133 @@
+/* Le mouvement ne cache jamais un contenu en attente d'un script. */
+@keyframes lift-in{from{opacity:0;translate:0 10px}}
+@keyframes place-card{from{opacity:0;translate:var(--launch,0 16px);scale:.982}}
+
+@keyframes mark{from{scale:.93;opacity:.38}}
+@keyframes grow{from{scale:0 1}}
+@keyframes tick{0%,100%{scale:1}50%{scale:1.065}}
+@keyframes nudge{from{translate:-6px 0;opacity:.25}}
+@keyframes aperture{from{rotate:-86deg}}
+@keyframes budget{from{stroke-dasharray:0 210}}
+@keyframes book{from{clip-path:inset(0 0 100% 0)}}
+@keyframes calendar{from{translate:10px 20px;opacity:.18}}
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .hello,.vp-crumb,.ab-name,.ed-doc-title,.pg-cover-inner{animation:lift-in .54s var(--cq-ease) backwards}
+ .hero-phrase,.vp-open h1,.ls-hero h1{animation:lift-in .64s var(--cq-ease) 55ms backwards}
+ .hero-phrase+.hero-phrase{animation-delay:125ms}
+ :is(.intro,.vp-open,.ls-hero,.ed-doc,.pg-cover) h1 .cq-mention svg{animation:mark .62s var(--cq-ease) .27s backwards}
+ .vp-open .vp-lede,.ls-hero-copy p,.vp-open .vp-actions,.ls-hero-copy .cq-btn,.vp-open .vp-rail,.ed-facts,.product-doc-nav,.sx-proof{animation:lift-in .57s var(--cq-ease) .14s backwards}
+ .vp-open .vp-actions,.ls-hero-copy .cq-btn,.product-doc-nav{animation-delay:.19s}
+ .sx-proof,.vp-open .vp-rail,.ed-facts{animation-delay:.29s}
+ .object.brief{--beat:.26s;--launch:-9px 14px}
+ .object.product{--beat:.4s;--launch:0 18px}
+ .object.lesson{--beat:.54s;--launch:9px 14px}
+ .object .thing,.paper-stack,.product-hero-screen,.ab-portrait,.fan img,.artboard .vp-tags li,.instrument{
+  animation:place-card .615s cubic-bezier(.18,.84,.27,1) var(--beat,.21s) backwards
+ }
+ .artboard .vp-tags li{--launch:0 3px}
+ .artboard .vp-tags li:nth-child(2),.fan img:nth-child(2){--beat:.3s}
+ .artboard .vp-tags li:nth-child(3),.fan img:nth-child(3){--beat:.4s}
+ .artboard .vp-tags li:nth-child(4),.fan img:nth-child(4),.instrument{--beat:.49s}
+ .object .flag>span,.object .flag>.toward{animation:cq-arrive 280ms var(--cq-ease) calc(var(--beat) + 60ms) backwards}
+ .object .practice-definition,.object .practice-explanation{animation:cq-arrive 370ms var(--cq-ease) calc(var(--beat) + 115ms) backwards}
+ .object .practice-explanation{animation-delay:calc(var(--beat) + 155ms)}
+ .sx-open .sx-trio>.sx-dv{animation:place-card .53s var(--cq-ease) var(--beat,.21s) backwards}
+ .sx-open .sx-trio-pad{--beat:.26s}
+ .sx-open .sx-trio-closed{--beat:.30s}
+ .sx-open .sx-trio-open{--beat:.33s}
+ .sx-open .sx-trio-b{--beat:.36s}
+ .object .app,.chain>span,.chain>img,.paper-stack div:last-child>.art-tile{animation:mark .41s var(--cq-ease) .73s backwards}
+ .object .app2,.chain>img,.paper-stack div:last-child>.art-tile:nth-child(3){animation-delay:.82s}
+ .object .app3,.chain>span:last-child,.paper-stack div:last-child>.art-tile:last-child{animation-delay:.9s}
+ .roadmap i,.sketch i,.chain i,.paper-stack i{transform-origin:left center;animation:grow .44s var(--cq-ease) .61s backwards}
+ .roadmap i:nth-of-type(2),.sketch i:nth-child(2),.chain i:nth-of-type(2),.paper-stack i:nth-child(2){animation-delay:.79s}
+ .roadmap i:nth-of-type(3),.sketch i:nth-child(3),.paper-stack i:last-child{animation-delay:.84s}
+ .instrument .needle{transform-origin:40px 40px;animation:aperture .57s var(--cq-ease) .62s backwards}
+ .instrument .sector{animation:budget .84s var(--cq-ease) .82s backwards}
+ [data-product=emdee] .instrument>svg:first-child{animation:book .85s var(--cq-ease) .77s backwards}
+ .instrument .ticket{animation:calendar .75s var(--cq-ease) .87s backwards}
+ #navmenu.open{transform-origin:top;animation:lift-in var(--cq-enter) var(--cq-ease)}
+ #navmenu.open a{animation:nudge 135ms var(--cq-ease) backwards}
+ #navmenu.open a:nth-child(2){animation-delay:35ms}
+ #navmenu.open a:nth-child(3){animation-delay:70ms}
+ #navmenu.open a:nth-child(4){animation-delay:105ms}
+ .menu svg,details[open]:not(.sx-qa)>*:not(summary),.rc-cat__row:target{animation:lift-in var(--cq-enter) var(--cq-ease)}
+ .artboard li,.fan img,.ed-plate img,.product-hero-screen,.instrument,.ab-portrait,.study-device,.vp-tenet .vp-sharp,.vp-toolpick :is(a,button),.vp-deck,.cx-medal,.ed-facts span::before,.rc-deptcard,.pg-filmstrip a,.sx-privacy-list li,.paper-stack,.cy-ticket,.ed-window,.pg-brand svg,.text-link svg,.ed-back::before,.ct-avail-list svg,.ab-tabs button{
+  transition:translate var(--cq-enter) var(--cq-ease),scale var(--cq-enter) var(--cq-ease),rotate var(--cq-enter) var(--cq-ease),color .2s ease-out,box-shadow .18s ease-out,background-color .2s ease-out
+ }
+ .cq-btn,.rc-cat__row,.rc-cat__tags span,.sx-chip span,.rc-filtersel select,.rc-deptcard a,.lang a,#navmenu a,.rc-footer a,.ed-footer a,.product-doc-nav a,.ed-back,.ed-proofs summary,.sx-tab,.artboard .vp-tags a{transition:background-color .18s ease-out,color .18s ease-out,border-color .2s,box-shadow .22s ease-out,translate var(--cq-enter) var(--cq-ease),scale 100ms var(--cq-ease)}
+ @media(hover:hover) and (pointer:fine){
+  .artboard .vp-tools li:hover{translate:0 -2px}
+  .artboard:has(.vp-tools:hover) .paper-stack,.ab-portrait:hover{rotate:0deg}
+  .text-link:hover svg,.ct-avail-list a:hover svg{translate:3px 0}
+  .cq-btn:hover,.rc-deptcard a:hover,.vp-toolpick :is(a,button):hover,.pg-filmstrip a:hover{translate:0 -2px}
+  .brand:hover svg,.ed-facts span:hover::before,.pg-brand:hover svg{animation:tick .24s var(--cq-ease)}
+  .ed-back:hover::before{translate:-2px -2px}
+  .ed-plate .pg-shot:hover img{scale:1.02}
+  .sx-privacy-list li:has(a:hover),.rc-deptcard:has(a:hover){translate:0 -2px;box-shadow:none}
+  .vp-case:hover .study-device--front,.studio .study-case:hover .study-device--front{translate:2% -2%}
+  .vp-case:hover .study-device--back,.studio .study-case:hover .study-device--back{translate:-1.6% 0}
+  .cx-certs li:hover .cx-medal{scale:1.04}
+  .rc-cat__row:hover{background:var(--cq-soft);border-radius:12px}
+ }
+}
+.sx-brief-line{display:inline-block;width:100%;vertical-align:top}
+/* Des repères déjà présents portent le mouvement, sans décoration ajoutée. */
+@keyframes cq-word{from{opacity:.28;translate:0 .14em}}
+@keyframes cq-connect{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes cq-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes cq-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes cq-arrive{from{opacity:0}to{opacity:1}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .cx-w.cx-swap{animation:cq-word 155ms var(--cq-ease) var(--beat) backwards}
+ .study-tabs button,.vp-cases-pick{position:relative}
+ .study-tabs button[data-moving-line]{border-bottom-color:transparent!important}
+ .vp-cases-pick[data-moving-line]::after{visibility:hidden}
+ .vp-cases-pick::after,.vp-cases .vp-cases-item,.ab-work.is-live .ab-panel,.ab-work.is-live .ab-panel.is-on{
+  transition:none
+ }
+ .vp-cases .vp-cases-item{translate:none}
+ .vp-cases .vp-cases-pick,.vp-cases .vp-cases-pick .vp-ico{transition:background-color var(--cq-fast),color var(--cq-fast),opacity var(--cq-fast)}
+ .vp-formats[data-chart-ready] .vp-format-bar{clip-path:inset(100% 0 0 0)}
+ .vp-formats[data-chart-ready] .vp-format-hours{translate:0 calc(var(--h) * clamp(16px,2.6cqw,30px))}
+ .vp-format-bar[data-chart-ready]{clip-path:inset(0 0 0 100%)}
+ .vp-steps{--cq-step:0ms}
+ .vp-steps li[data-connected]::after{animation:cq-connect 355ms var(--cq-ease) var(--cq-step) backwards}
+ .vp-steps li[data-connected]::before{animation:cq-arrive 240ms var(--cq-ease) var(--cq-step) backwards}
+ .vp-route[data-connected]::before{animation:cq-down 520ms var(--cq-ease) 50ms backwards}
+ .vp-route[data-connected]::after{animation:cq-arrive 180ms ease-out 310ms backwards}
+ .vp-route--up[data-connected]::before{animation-name:cq-up}
+ .vp-lane .vp-seg,.vp-lane .vp-pin{transition:color var(--cq-fast),border-color var(--cq-fast),background-color var(--cq-fast)}
+ .vp-lane-name button{touch-action:manipulation}
+ .sx-story.is-live .sx-step,.sx-story.is-live .sx-step :is(.sx-step-n,h3){transition:color 190ms ease-out}
+ .sx-story.is-live .sx-pane,.sx-story.is-live .sx-pane.is-past{transform:none;transition:opacity 190ms ease-out}
+ .sx-scene{scale:1;transition:none}
+ .sx-scene .sx-scene-back{transition:transform var(--cq-enter) var(--cq-ease)}
+ .sx-scene-copy{transition:none}
+ .sx-tab-bar::after{transition-duration:var(--cq-enter)}
+ .sx-qa .sx-plus::after{transition:transform 180ms var(--cq-ease)}
+ .sx-qa[data-closing] .sx-plus::after{transform:rotate(90deg)}
+ .sx-qa:has(summary:focus-visible) .sx-plus::after{transition:none}
+ .ed-plate .pg-shot img{transition:scale var(--cq-enter) var(--cq-ease)}
+ .fan img{transition:transform var(--cq-enter) var(--cq-ease)}
+ .cx-roles button,.wk-pick,.wk-pause,.vp-cases-pause,.vp-cases-chip,.vp-tool,.study-tabs button,.pg-md-switch button,.sx-chip span,.sx-pause,.brief-reference button{
+  transition:background-color var(--cq-fast),border-color var(--cq-fast),color var(--cq-fast),scale 100ms var(--cq-ease)
+ }
+ :is(.cq-btn,.vp-toolpick button,.vp-toolpick a,.artboard .vp-tags a,.rc-deptcard a,.wk-pill,.wk-pick,.cx-roles button,.vp-cases-pause,.vp-cases-chip,.vp-tool,.study-tabs button,.pg-md-switch button,.sx-pause):active{
+  scale:.975;transition-duration:var(--cq-fast)
+ }
+ @media (max-width:860px){
+  .vp-steps li[data-connected]::after{animation-name:cq-down}
+ }
+ @media (hover:hover) and (pointer:fine){
+  .wk-pick:hover,.cx-roles button:hover,.pg-md-switch button:hover{border-color:var(--cq-action)}
+  .vp-rows a:hover,.ed-proofs summary:hover{color:var(--cq-action)}
+ }
+ :is(.sx-theatre,.ab-work,.vp-swim,.study-stage,.vp-cases,.pg-md-example):has(:focus-visible) :is(.sx-scene,.ab-panel,.vp-seg,.vp-pin,.study-tabs button,.vp-cases-pick,.pg-md-switch button){transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html.cq-root{scroll-behavior:auto!important;view-transition-name:none}
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+.rest,.rest *,.rest *::after,.rest *::before{animation-play-state:paused!important}

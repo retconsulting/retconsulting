@@ -1,0 +1,99 @@
+/* Cinq niveaux par écran. Les mots animés héritent du texte qui les entoure.
+   Cette couche passe avant les anciens raccourcis font des pages importées. */
+@layer resets {
+ html.cq-root{
+  --ret-title:2.5rem;
+  --ret-hero:max(var(--ret-title),min(5.2vw,3.625rem));
+  --ret-subtitle:1.5rem;
+  --ret-body:1rem;
+  --ret-small:.875rem;
+  font-size:100%!important
+ }
+ @media(max-width:1199px){html.cq-root{--ret-title:2rem;--ret-subtitle:1.375rem;--ret-small:.8125rem}}
+ @media(max-width:960px){html.cq-root{--ret-title:1.75rem;--ret-subtitle:1.25rem}}
+ @media(max-width:599px){html.cq-root{--ret-title:1.5rem;--ret-subtitle:1.125rem}}
+ @media(max-width:459px){html.cq-root{--ret-title:1.25rem}}
+ @media(max-width:369px){html.cq-root{--ret-title:1.125rem;--ret-subtitle:1.0625rem;--ret-small:.75rem}}
+ body,body *{font-size:inherit!important}
+ body h1{font-size:var(--ret-hero)!important}
+ @media(min-width:701px){
+  #home-title:lang(fr) .hero-phrase{font-size:min(4.55cqi,var(--ret-hero))!important}
+  #home-title:lang(en) .hero-phrase{font-size:min(5.3cqi,var(--ret-hero))!important}
+ }
+ @media(max-width:700px){
+  #home-title .hero-phrase{font-size:min(6.8cqi,1.22em)!important}
+ }
+ body :where(
+  h2, .cq-display, .vp-line
+ ){font-size:var(--ret-title)!important}
+ body :where(
+  h3, .story-heading, .vp-builder-q, .lessonpaper b, .ab-nw, .vp-cases-l1, .vp-cases-l2,
+  .sx-step h3
+ ){font-size:var(--ret-subtitle)!important}
+ body :where(
+  input, textarea, select, .brief-topic, .vp-lede, .practice-definition, .vp-pin-what,
+  .ct-avail-name, .hello-name, .story-frame, .product-name, .cx-cert-text b, .cert-heading,
+  .rc-footer__title, .process-tabs button span, .vp-lane-name, .rc-cat__title,
+  .ed-windowtitle, .sx-brief-card dd, .vp-swim-stages li h3, .story-frame .priority,
+  .story-frame .rule, .caption .product-name, .activity-name, .activity-name .flag,
+  .role-story .test-state, h4, h5, h6
+ ){font-size:var(--ret-body)!important}
+ body :where(
+  small, footer, .rc-footer, .topbar, .cq-btn, .ls-pill, .text-link, .role-pills, .delivery,
+  .vp-crumb, .vp-key, .vp-seg, .vp-swim-stages, .vp-pin-label, .study-tabs, .study-context,
+  .ct-avail-state, .rc-form__hint, .cx-cert-text, .au-chip, .rc-toolchip, .sx-tab,
+  .process-tabs, .sx-label, .sx-state, .sx-kicker, .process-next, .sx-kit, .sx-code,
+  .sx-brief-card, .session-enquiry, .au-btn, .rc-cat__ref, .rc-cat__desc, .rc-filters__status,
+  .vp-format-hours, .vp-format-goal, .vp-kicker, .hello-greeting, .vp-cases-take,
+  .rc-langtoggle, .rc-eyebrow, .phase, .story-controls, .wk-name, .wk-see-label, .brief-start,
+  .au-field__label, .caption, #swim-hint, #topic-label, #wk-teams-label, #wk-tools-label,
+  .vp-swim-stages p, .vp-lane-link, .story-frame .phase, .role-pills li, .vp-swim-stages
+  .vp-stage-no, .sheethead, .sx-proof, .vp-actions .sx-proof li, .chain, .ed-back, .study-tabs
+  button, .vp-open .vp-actions a, .process-tabs button, .brief-reference, .ct-avail-list,
+  .sx-steps .sx-step-n
+ ){font-size:var(--ret-small)!important}
+ body :is(.activity-name,.rc-footer__title){font-weight:600}
+ body :is(button,input,textarea,select)::placeholder,body *::before,body *::after{font-size:inherit!important}
+ @media(max-width:950px){
+  body .lessonpaper b{font-size:var(--ret-body)!important}
+  body .story-frame :is(.priority,.rule,.test-state,.client){font-size:var(--ret-small)!important}
+ }
+ @media(max-width:374px){
+  body .object .activity-name .flag,body .object .practice-definition{font-size:var(--ret-small)!important}
+ }
+}
+#practices .object{min-width:0;width:100%}
+#practices .object .activity-name{max-width:100%}
+#practices .lessonpaper .sheethead{white-space:normal;line-height:1.15}
+#practices .lessonpaper .chain{gap:.44em}
+#practices .lessonpaper .chain i{min-width:4px}
+#practices .lessonpaper .chain :is(span,img){flex:none}
+@media(max-width:950px){
+ #practices .object:not(.product) .thing{min-height:168px;width:100%}
+ #practices .object:not(.product) .sheet{min-height:166px}
+ #practices .flag,#practices .flag span{gap:.3em}
+ #practices .delivery li{line-height:1.15}
+ #practices .lessonpaper .chain :is(span,img){width:1.7em;height:1.7em}
+}
+@media(max-width:670px){
+ #practices .object:not(.product) .thing{min-height:158px}
+ #practices .object:not(.product) .sheet{min-height:156px}
+ #practices .lessonpaper .sheethead{gap:.3em}
+ #practices .lessonpaper.sheet{padding:10px}
+ #practices .lessonpaper .course-title{line-height:1.14}
+ #practices .delivery li svg{width:1em;height:1em}
+ #practices .delivery li{gap:.35em}
+ #practices .delivery li span{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ #home-title .cq-mention{padding-inline:.12em;--cq-word-inset:.94em;--cq-illustration:.8em;--cq-illustration-half:.4em}
+ #home-title .hero-phrase{letter-spacing:-.05em}
+ #practices .activity-name .flag{gap:.25em}
+ #practices .lessonpaper.sheet{padding:8px}
+ #practices .lessonpaper .chain{gap:.32em}
+ #practices .lessonpaper .high{white-space:normal}
+}
+@media(min-width:671px) and (max-width:950px){
+ #practices .lessonpaper .sheethead{white-space:normal}
+ #practices .lessonpaper .chain{gap:.32em}
+}

@@ -1,0 +1,86 @@
+@media screen {
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) {
+  --home-section:clamp(72px,9vw,128px);
+  --home-block:clamp(36px,4vw,56px);
+  --home-group:clamp(24px,2.4vw,32px);
+  --home-detail:clamp(16px,1.5vw,20px);
+ }
+ [data-demo].area {padding-block:var(--home-section)}
+ [data-demo].area .studio-heading {margin-bottom:var(--home-block)}
+ [data-demo].area .studio-heading p {margin-top:var(--home-detail)}
+
+ [data-demo] .cx-band {padding-top:var(--home-detail);row-gap:clamp(32px,3.4vw,48px)}
+ [data-demo] .cx-body {gap:var(--home-group)}
+ [data-demo] .cx-actions {row-gap:10px}
+ [data-demo] .cx-roles {gap:12px}
+
+ [data-demo] .study-tabs {margin-bottom:clamp(32px,3.4vw,48px)}
+ [data-demo] .study-case h3 {margin-top:var(--home-detail)}
+ [data-demo] .study-decision {margin-block:clamp(20px,1.7vw,24px) var(--home-group)}
+ [data-demo] .study-case {row-gap:40px}
+
+
+}
+@media screen and (min-width:601px){
+}
+@media screen and (max-width:850px){
+ [data-demo].area .studio-heading {row-gap:16px}
+ [data-demo] .cx-band {padding-top:0;row-gap:24px}
+}
+
+[data-demo]{scroll-margin-top:80px}
+
+/* Sur les trois pages métier, chaque espace appartient à un seul bloc. */
+@media screen {
+ .vp-open:has(+ :is([data-demo],[id=roles])) {
+  padding-block:clamp(48px,7vw,96px) clamp(56px,6vw,88px);
+ }
+ .vp-open:has(.vp-rail):has(+ :is([data-demo],[id=roles])) {padding-bottom:0}
+ .vp-open:has(+ :is([data-demo],[id=roles])) .vp-crumb {margin-bottom:var(--home-group)}
+ .vp-open:has(+ :is([data-demo],[id=roles])) .vp-actions {margin-top:clamp(28px,2.7vw,40px)}
+ .vp-open:has(+ :is([data-demo],[id=roles])) .vp-rail {margin-top:clamp(48px,5vw,72px);padding-block:var(--home-group)}
+ .vp-open:has(+ :is([data-demo],[id=roles])) .sx-proof {margin-top:var(--home-group)}
+ main>.vp-open+[data-demo] {margin-top:0;padding-bottom:0}
+ main>:is([data-demo],[id=consulting])~.vp-section {margin-top:var(--home-section)}
+ main>:is([data-demo],[id=consulting])~.vp-section:has(+.ct, +.sx-dock +.ct) {margin-bottom:var(--home-section)}
+ main>:is([data-demo],[id=consulting])~.vp-section .studio-heading {margin-bottom:var(--home-block)}
+ main>:is([data-demo],[id=consulting])~.vp-section .studio-heading p {margin-top:var(--home-detail)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-tenet {padding-block:clamp(28px,3vw,44px)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-tenet-line {margin-top:12px}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-rows>div {padding-block:var(--home-group)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-steps {row-gap:var(--home-group)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-trainer p {margin-block:var(--home-detail)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-partner {padding-top:var(--home-block)}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-cases {padding-block:clamp(36px,4.4vw,64px)}
+ main>[data-demo]~.sx-privacy {padding-block:0}
+ main>[data-demo]~.sx-faq .sx-qa summary {padding-block:var(--home-detail)}
+ main>[data-demo]~.sx-craft {margin-top:var(--home-block)}
+ .sx-craft .sr-craft {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .area[data-demo=advisory] .cx-band {padding-top:0}
+ .area[data-demo=studio] .study-actions {row-gap:var(--home-detail)}
+}
+@media screen and (max-width:850px) {
+ main>:is([data-demo],[id=consulting])~.vp-section .studio-heading {row-gap:16px}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-trainer {row-gap:48px}
+ main>:is([data-demo],[id=consulting])~.vp-section .vp-rows>div {row-gap:8px}
+}
+
+@media screen {
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .brief-contact {padding-block:var(--home-section)}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .ct-main .ls-enquiry {margin-top:var(--home-group)}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .ct-avail-head p {margin-top:8px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .ct .ct-avail-list {margin-top:20px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .ct .ct-avail-list a {padding-block:clamp(20px,1.8vw,26px);row-gap:5px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .ct .ct-avail-list li:last-child a {padding-bottom:0}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer {padding-block:clamp(64px,6.2vw,88px) 40px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer__grid {row-gap:48px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .footer-directory {row-gap:40px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer__title {margin-bottom:16px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer__blurb {margin-block:20px 10px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer__link {padding-block:7px}
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .rc-footer__bottom {margin-top:var(--home-block);padding-top:var(--home-group)}
+}
+@media screen and (max-width:850px){
+ :is([data-page=advisory],[data-page=studio],[data-page=learning]) .brief-contact .ct-card {row-gap:48px}
+}
+

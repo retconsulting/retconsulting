@@ -1,0 +1,44 @@
+/* Pont entre le vocabulaire Calque et les composants interactifs de RET. */
+:root {
+ --p-ink:var(--cq-ink);--p-soft:var(--cq-muted);--p-muted:var(--cq-muted);--p-dim:var(--cq-muted);--p-faint:var(--cq-muted);--p-blue:var(--cq-action);
+ --pg-sans:var(--cq-font-body);--pg-serif:var(--cq-font-title);--pg-ground:var(--cq-paper);--pg-ink:var(--cq-ink);--pg-line:var(--cq-line-soft);
+ --ls-measure:var(--cq-page-max);--p-line:var(--cq-line-soft);--p-hair:var(--cq-line-soft);--p-gap:clamp(72px,8.2vw,126px);
+ --m-out:var(--cq-ease);--m-state:ease-out;--m-quick:150ms;--m-enter:380ms;--m-draw:690ms;--m-show:750ms;--m-swap:320ms;--m-settle:540ms;--p-out:var(--cq-ease);--p-ease:var(--cq-ease);
+ --line:1px solid var(--cq-line-soft);--wash:var(--cq-soft);--stroke:color-mix(in srgb,var(--cq-action) 27%,var(--cq-line-soft));
+ scroll-padding-top:92px;
+}
+@media(min-width:851px){#navmenu a{position:relative}#navmenu a[aria-current]::after{content:"";position:absolute;bottom:2px;height:2px;border-radius:4px;inset-inline:30%;background:currentColor}}
+#navmenu [aria-current]{color:var(--cq-action)}
+.cq-root body :focus-visible{outline:3px solid var(--cq-action);outline-offset:3px}
+.cq-root body [hidden]{display:none!important}
+:where(.ed-app,.v17-page){letter-spacing:-.013em}
+@layer resets{ :where(.ed-app,.v17-page) :where(ul,ol,dd) {margin:0;padding:0}
+.v17-page :where(ul,ol){list-style:none}
+:where(.ed-app,.v17-page) :where(button,select,summary){cursor:pointer}
+:where(.ed-app,.v17-page) :where(input,textarea,select,button){font:inherit;color:inherit}
+:where(.ed-app,.v17-page) :where(button){background:none;border:none}
+}
+:where(.ed-app,.v17-page) :where(img){max-width:100%}
+:where(.ed-app,.v17-page) :where(a:not(.cq-btn)){color:inherit;text-decoration:none}
+.rc-vh,.sx-sr,.vp-cases-sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.vp-open,.ls-hero,.ed-doc,.pg-cover) h1{font:var(--cq-weight-title) clamp(2.6rem,4.7vw,4.125rem)/1.075 var(--cq-font-title);letter-spacing:var(--cq-tracking-title);margin:0;text-wrap:pretty}
+:is(.vp-open,.ls-hero,.ed-doc,.pg-cover) h1 .cq-mention{margin-block:.054em;white-space:nowrap}
+:is(.artboard,.product-stage,.sx-trio,.ab-portrait){isolation:isolate;position:relative}
+.pointer{position:absolute;width:5.5%;color:var(--cq-action);opacity:0;pointer-events:none}
+[data-page=redirect] body{padding:10vh 6vw}
+@media(max-width:680px){
+ :is(.vp-open,.ls-hero,.ed-doc,.pg-cover) h1{font-size:clamp(2rem,9.25vw,3rem)}
+ :root{scroll-padding-top:76px}
+}
+@media print{
+ html.cq-root,body{background:white!important;color:black!important}
+ header,.down,.sx-dock,.ct-act,.skip,.pg-gallery,.vp-cases-pause,.sx-pause{display:none!important}
+ h1,h2,h3{break-after:avoid}
+ figure,.rc-cat__row,.vp-tenet,.ed-plate{break-inside:avoid}
+}
+/* Réserver le menu compact dès le premier rendu, même pendant le chargement du script. */
+@media(max-width:850px) and (scripting:enabled){
+ body:not(.enhanced) .topin{height:68px;flex-wrap:nowrap}
+ body:not(.enhanced) #navmenu{display:none}
+ body:not(.enhanced) .commands::after{content:"";width:40px;height:40px}
+}

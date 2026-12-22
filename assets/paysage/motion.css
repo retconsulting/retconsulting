@@ -1,0 +1,55 @@
+/* Keep controls and editorial text at their final position throughout a page change. */
+:is(.ls-pill, .pg-button, .au-btn) {
+  transition: background-color 140ms ease-out, border-color 140ms ease-out,
+              transform 165ms cubic-bezier(.2,.8,.2,1);
+}
+:is(.ls-pill, .pg-button):is(:hover, :focus-visible) {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  /* The new headline and actions appear at their final position. Only the
+     landscape dissolves behind them when both routes have a photographic hero. */
+  .ls-hero-copy { view-transition-name: pg-hero-copy; }
+  ::view-transition-group(pg-hero-copy),
+  ::view-transition-new(pg-hero-copy) { animation: none; }
+  ::view-transition-old(pg-hero-copy) { display: none; }
+
+  /* Keep the incoming page opaque underneath the previous one throughout the dissolve. */
+  ::view-transition-group(root) { animation-duration: 140ms; }
+  ::view-transition-image-pair(root) { isolation: isolate; }
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-old(root) {
+    z-index: 1;
+    mix-blend-mode: normal;
+    animation: pg-page-leave 140ms cubic-bezier(.25,.55,.3,1) both;
+  }
+  .glass-home .ls-panorama {
+    animation: pg-landscape-settle 760ms cubic-bezier(.22,.74,.22,1);
+  }
+  :is(.ls-pill, .pg-button, .au-btn):active:not(:disabled) {
+    transform: scale(.985);
+    transition-duration: 75ms;
+  }
+  /* The transform establishes the containing block. Keep the original hit area
+     under a stationary finger or mouse while the visible control contracts. */
+  :is(.ls-pill, .pg-button, .au-btn):active:not(:disabled)::before {
+    content: "";
+    position: absolute;
+    inset: calc(-.8% - 1px);
+    border-radius: inherit;
+  }
+}
+@keyframes pg-page-leave { to { opacity: 0; } }
+@keyframes pg-landscape-settle { from { transform: scale(1.014); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ls-pill, .pg-button, .au-btn),
+  :is(.ls-pill, .pg-button, .au-btn):active:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
+

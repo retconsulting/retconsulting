@@ -1,0 +1,56 @@
+/* Paysage 4 · RET Consulting. Font files are declared in fonts.css. */
+:root {
+  --pg-ground: #0b0c0b;
+  --pg-surface: #191b19;
+  --pg-raised: #282b28;
+  --pg-ink: #f5f5f1;
+  --pg-secondary: #b8bbb4;
+  --pg-line: #343732;
+  --pg-jade: #aec4b8;
+  --pg-focus: #a8d3ee;
+  --pg-error: #ffb8ae;
+  --pg-success: #b8d9bc;
+
+  --pg-serif: "Hedvig Letters Serif", Georgia, serif;
+  --pg-sans: "Inter", Arial, sans-serif;
+  --pg-display: clamp(2.25rem, 5.55vw, 5rem);
+  --pg-heading: clamp(2rem, 3.4vw, 3rem);
+  --pg-subheading: clamp(1.5rem, 2.2vw, 1.88rem);
+  --pg-body: 1rem;
+  --pg-label: .875rem;
+  --pg-leading-display: 1.1;
+  --pg-leading-heading: 1.2;
+  --pg-leading-body: 1.55;
+  --pg-track-display: -.02em;
+  --pg-track-heading: -.01em;
+
+  --pg-space-1: 4px;
+  --pg-space-2: 8px;
+  --pg-space-3: 12px;
+  --pg-space-4: 16px;
+  --pg-space-6: 24px;
+  --pg-space-8: 32px;
+  --pg-space-12: 48px;
+  --pg-space-16: 64px;
+  --pg-section-gap: clamp(64px, 7.2vw, 112px);
+  --pg-measure: 1200px;
+  --pg-reading: 62ch;
+  --pg-edge: clamp(16px, 3vw, 40px);
+  --pg-radius-control: 10px;
+  --pg-radius-media: 12px;
+  --pg-radius-card: 16px;
+  --pg-radius-float: 18px;
+  --pg-radius-pill: 999px;
+
+  --pg-glass-solid: #303430;
+  --pg-glass-wash: rgb(27 31 28 / 72%);
+  --pg-glass-edge: rgb(243 244 231 / 24%);
+  --pg-glass-highlight: rgb(255 255 245 / 28%);
+  --pg-glass-shade: 0 10px 26px -14px rgb(0 0 0 / 65%);
+  --pg-glass-blur: 16px;
+  --pg-tint-blur: 9px;
+  --pg-fast: 160ms;
+  --pg-settle: 240ms;
+  --pg-ease: cubic-bezier(.22,.65,.28,1);
+}
+

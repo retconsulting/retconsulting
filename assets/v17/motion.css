@@ -1,0 +1,198 @@
+/* Motion 2.0 · one vocabulary for the in-scope pages (home, Consulting, Studio, portfolio, Learning,
+   catalogue, About, legal, notes, 404, Caly). Never loaded by Dials, dueday or Emdee.
+   Text settles once, material lives: an arrival per block, a demonstration where it explains,
+   a short response to every control, depth on photographs only.
+   Without motion.js, in print, or under reduced motion, everything is drawn in its final state. */
+:root {
+  --m-out:cubic-bezier(.16,1,.3,1);      /* arriving */
+  --m-state:cubic-bezier(.3,.7,.2,1);    /* changing state */
+  --m-move:cubic-bezier(.77,0,.175,1);   /* travelling on screen from A to B */
+  --m-sheet:cubic-bezier(.32,.72,0,1);   /* panels and disclosures */
+  --m-press:120ms;--m-quick:160ms;--m-settle:240ms;--m-swap:400ms;--m-enter:800ms;--m-draw:900ms;--m-show:1200ms;
+  --m-line:rgb(245 245 241 / 14%);
+}
+.studio-heading {--m-line:var(--home-line)}
+.ct-card {--m-line:rgb(245 245 241 / 12%)}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* ---------- 1. Arrival: roles ---------- */
+  .is-in [data-m],.is-in[data-m],
+  .studio-heading.is-in :is(h2,p,.text-link),
+  .ct-card.is-in :is(h2,.ct-lede,.ct-facts,.ct-act,.ct-avail,.ct-avail-list li),
+  :is(.vp-rows,.vp-facts--band).is-in > *,
+  .vp-seals.is-in > li,
+  .vp-skills.is-in :is(.vp-label,li),
+  .vp-card.is-in,
+  .vp-creed.is-in :is(blockquote p,figcaption),
+  .practice-entries.is-in > *,
+  .vp-proof.is-in :is(.vp-eyebrow,.vp-line,.vp-body,.vp-proof-apps li),
+  .vp-case.is-in :is(.vp-eyebrow,.vp-line,.vp-body,.vp-facts > div,.vp-actions) {
+    transition:opacity var(--m-swap) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms)),
+               transform var(--m-enter) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms));
+  }
+  /* lead: 16 px */
+  .is-armed:not(.is-in) [data-m="rise"],
+  .studio-heading.is-armed:not(.is-in) h2,
+  .ct-card.is-armed:not(.is-in) h2,
+  .vp-card.is-armed:not(.is-in),
+  .vp-creed.is-armed:not(.is-in) blockquote p,
+  .vp-proof.is-armed:not(.is-in) .vp-line,
+  .vp-case.is-armed:not(.is-in) .vp-line {opacity:0;transform:translateY(16px)}
+  /* support: 10 px */
+  .is-armed:not(.is-in) [data-m="settle"],
+  .studio-heading.is-armed:not(.is-in) p,
+  .ct-card.is-armed:not(.is-in) :is(.ct-lede,.ct-avail,.ct-avail-list li),
+  :is(.vp-rows,.vp-facts--band).is-armed:not(.is-in) > *,
+  .vp-seals.is-armed:not(.is-in) > li,
+  .vp-skills.is-armed:not(.is-in) li,
+  .practice-entries.is-armed:not(.is-in) > *,
+  .vp-proof.is-armed:not(.is-in) :is(.vp-body,.vp-proof-apps li),
+  .vp-case.is-armed:not(.is-in) :is(.vp-body,.vp-facts > div) {opacity:0;transform:translateY(10px)}
+  /* decoration and controls: opacity only, in place */
+  .is-armed:not(.is-in) [data-m="fade"],
+  .studio-heading.is-armed:not(.is-in) .text-link,
+  .ct-card.is-armed:not(.is-in) :is(.ct-facts,.ct-act),
+  .vp-skills.is-armed:not(.is-in) .vp-label,
+  .vp-creed.is-armed:not(.is-in) figcaption,
+  .vp-proof.is-armed:not(.is-in) .vp-eyebrow,
+  .vp-case.is-armed:not(.is-in) :is(.vp-eyebrow,.vp-actions) {opacity:0}
+  /* media: devices and plates */
+  .is-in [data-m="media"] {transition:opacity var(--m-swap) var(--m-out) var(--m-at,0ms),transform var(--m-draw) var(--m-out) var(--m-at,0ms)}
+  .is-armed:not(.is-in) [data-m="media"] {opacity:0;transform:translateY(24px) scale(.96)}
+
+  /* Wave: delay by position, gaps that shrink, capped at 320 ms */
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > * {--m-d:320ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(1),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(1) {--m-d:0ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(2),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(2) {--m-d:70ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(3),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(3) {--m-d:130ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(4),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(4) {--m-d:180ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(5),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(5) {--m-d:220ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(6),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(6) {--m-d:250ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(7),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(7) {--m-d:275ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(8),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(8) {--m-d:295ms}
+  .is-armed :is([data-m-seq] > *,.vp-rows > *,.vp-facts > div,.vp-seals > li,.vp-skills li,.practice-entries > *,.vp-proof-apps li,.ct-avail-list li,.vp-creed blockquote p):nth-child(9),
+  .is-armed:is(.vp-rows,.vp-seals,.practice-entries) > :nth-child(9) {--m-d:310ms}
+
+  /* Offsets inside the shared patterns: the heading leads, the rest follows */
+  .studio-heading.is-armed h2,.ct-card.is-armed h2 {--m-at:60ms}
+  .studio-heading.is-armed p,.ct-card.is-armed .ct-lede {--m-at:130ms}
+  .studio-heading.is-armed .text-link {--m-at:260ms}
+  .ct-card.is-armed .ct-facts {--m-at:200ms}
+  .ct-card.is-armed .ct-act {--m-at:260ms}
+  .ct-card.is-armed .ct-avail {--m-at:160ms}
+  .ct-card.is-armed .ct-avail-list li {--m-at:300ms}
+  :is(.vp-rows,.vp-seals,.practice-entries).is-armed > * {--m-at:120ms}
+  .vp-skills.is-armed li {--m-at:80ms}
+  .vp-creed.is-armed figcaption {--m-at:520ms}
+  .vp-creed.is-armed blockquote p:nth-child(2) {--m-d:140ms}
+  .vp-creed.is-armed blockquote p:nth-child(3) {--m-d:280ms}
+  .vp-proof.is-armed .vp-line {--m-at:60ms}
+  .vp-proof.is-armed .vp-body {--m-at:130ms}
+  .vp-proof.is-armed .vp-proof-apps li {--m-at:220ms}
+  .vp-case.is-armed .vp-line {--m-at:60ms}
+  .vp-case.is-armed .vp-body {--m-at:130ms}
+  .vp-case.is-armed .vp-facts > div {--m-at:200ms}
+  .vp-case.is-armed .vp-actions {--m-at:400ms}
+
+  /* The horizon line: a hairline that already exists is drawn from the left, once */
+  :is(.studio-heading,.vp-rows,.vp-seals,.ct-card,.practice-entries,[data-m-line]).is-armed {position:relative;border-top-color:transparent}
+  :is(.studio-heading,.vp-rows,.vp-seals,.ct-card,.practice-entries,[data-m-line]).is-armed::before {
+    content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--m-line);transform-origin:0 50%;
+  }
+  :is(.studio-heading,.vp-rows,.vp-seals,.ct-card,.practice-entries,[data-m-line]).is-in::before {transition:transform var(--m-draw) var(--m-out)}
+  :is(.studio-heading,.vp-rows,.vp-seals,.ct-card,.practice-entries,[data-m-line]).is-armed:not(.is-in)::before {transform:scaleX(0)}
+  /* The quote: its rule is vertical */
+  .vp-creed.is-armed {position:relative;border-left-color:transparent}
+  .vp-creed.is-armed::before {content:"";position:absolute;top:0;bottom:0;left:-1px;width:1px;background:var(--m-line);transform-origin:50% 0}
+  .vp-creed.is-in::before {transition:transform var(--m-show) var(--m-out)}
+  .vp-creed.is-armed:not(.is-in)::before {transform:scaleY(0)}
+
+  /* ---------- 2. Opening: at load, CSS only. The headline and the actions never move. ---------- */
+  .vp-open::after {
+    content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:inherit;
+    transform-origin:50% 100%;animation:m-open-settle var(--m-show) var(--m-out) both;
+  }
+  .vp-open .vp-rail {position:relative;border-top-color:transparent}
+  .vp-open .vp-rail::before {
+    content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--m-line);
+    transform-origin:0 50%;animation:m-draw var(--m-draw) var(--m-out) 200ms both;
+  }
+  .vp-open .vp-rail :is(.vp-tags,.vp-tools) > li,.vp-open .vp-rail .vp-figs > div {
+    animation:m-settle var(--m-enter) var(--m-out) calc(380ms + var(--m-d,0ms)) both;
+  }
+  .vp-open .vp-rail :is(.vp-tags,.vp-tools) > li:nth-child(2) {--m-d:70ms}
+  .vp-open .vp-rail :is(.vp-tags,.vp-tools) > li:nth-child(3) {--m-d:130ms}
+  .vp-open .vp-rail :is(.vp-tags,.vp-tools) > li:nth-child(4) {--m-d:180ms}
+  .vp-open .vp-rail .vp-figs > div:nth-child(1) {--m-d:220ms}
+  .vp-open .vp-rail .vp-figs > div:nth-child(2) {--m-d:290ms}
+  .vp-open .vp-rail .vp-figs > div:nth-child(3) {--m-d:350ms}
+  .vp-open .vp-portrait img {animation:m-portrait var(--m-draw) var(--m-out) both}
+
+  /* ---------- 3. Depth: photographs only, tied to the scroll position ---------- */
+  @supports (animation-timeline:view()) {
+    /* overflow:hidden makes a block a scroll container and captures view(); overflow:clip clips without that. */
+    .vp-open,.vp-band {overflow:clip}
+    .vp-open::after {
+      animation:m-open-settle var(--m-show) var(--m-out) both,m-open-depth linear both;
+      animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%;
+    }
+    .vp-band:not(.vp-band--quiet,.vp-case--emdee,.vp-case--caly)::after {
+      content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:inherit;
+      animation:m-band-depth linear both;animation-timeline:view();animation-range:entry 0% cover 55%;
+    }
+    .vp-devices .study-device {animation:m-device linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .vp-devices .study-device--back {--m-rise:28px}
+    .vp-devices .study-device--front {--m-rise:64px}
+  }
+
+  /* Where the browser cannot tie an animation to the scroll, the devices arrive once with their case */
+  @supports not (animation-timeline:view()) {
+    .vp-case.is-in .study-device {transition:opacity var(--m-swap) var(--m-out) var(--m-at,0ms),transform var(--m-draw) var(--m-out) var(--m-at,0ms)}
+    .vp-case.is-armed:not(.is-in) .study-device {opacity:0;transform:translateY(24px) scale(.96)}
+    .vp-case.is-armed .study-device--back {--m-at:120ms}
+    .vp-case.is-armed .study-device--front {--m-at:220ms}
+  }
+}
+
+/* ---------- 4. Loops rest while they are off screen (motion.js sets .m-rest) ---------- */
+.m-rest,.m-rest::before,.m-rest::after,.m-rest *,.m-rest *::before,.m-rest *::after {animation-play-state:paused}
+
+/* ---------- 5. Response: press and hover, 120 to 160 ms, always interruptible ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  :is(.vp-tags a,.vp-cases-pick,.sx-tab,.cx-roles button) {
+    transition:color var(--m-quick) var(--m-state),background-color var(--m-quick) var(--m-state),transform var(--m-press) var(--m-state);
+  }
+  .sx-chip span {
+    transition:color var(--m-quick) var(--m-state),background-color var(--m-quick) var(--m-state),box-shadow var(--m-quick) var(--m-state),transform var(--m-press) var(--m-state);
+  }
+  :is(.vp-tags a,.vp-cases-pick,.sx-tab,.cx-roles button):active,.sx-chip:active span {transform:scale(.97)}
+  :is(.ct-avail-list a,.vp-proof-apps a,.vp-toolpick a) {
+    transition:background-color var(--m-quick) var(--m-state),border-color var(--m-quick) var(--m-state);
+  }
+  :is(.ct-avail-list a,.vp-proof-apps a,.vp-toolpick a):active {background-color:rgb(245 245 241 / 9%)}
+}
+/* An arrow moves the way it points, and only under a real pointer */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .v17-page .text-link:hover svg:has(path[d^="M12 5v"]) {transform:translateY(2px)}
+  .v17-page .text-link:hover svg:has(path[d^="M6 18"]) {transform:translate(1.5px,-1.5px)}
+}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce) {
+  .v17-page .text-link:hover svg,.ct-avail-list a:hover .pg-arrow,.vp-toolpick a:hover .pg-arrow,.vp-proof-apps a:hover::after {transform:none}
+}
+
+@keyframes m-open-settle {from {scale:1.035}}
+@keyframes m-open-depth {to {transform:scale(1.06)}}
+@keyframes m-band-depth {from {transform:scale(1.08)}}
+@keyframes m-device {from {transform:translateY(var(--m-rise,28px)) scale(.94)}}
+@keyframes m-draw {from {transform:scaleX(0)}}
+@keyframes m-settle {from {opacity:0;transform:translateY(10px)}}
+@keyframes m-portrait {from {transform:scale(.9)}}

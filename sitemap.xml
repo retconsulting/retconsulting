@@ -3,227 +3,272 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://retconsulting.be/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/"/>
+  </url>
+  <url>
+    <loc>https://retconsulting.be/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/advisory/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/advisory/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/advisory/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/advisory/"/>
+  </url>
+  <url>
+    <loc>https://retconsulting.be/advisory/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/advisory/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/advisory/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/advisory/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/studio/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/studio/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/studio/"/>
   </url>
   <url>
-    <loc>https://retconsulting.be/studio/portfolio/</loc>
-    <lastmod>2026-07-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/studio/portfolio/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/studio/portfolio/"/>
+    <loc>https://retconsulting.be/studio/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/studio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/studio/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/studio/"/>
   </url>
+  
+  
   <url>
     <loc>https://retconsulting.be/learning/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/learning/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/learning/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/learning/"/>
   </url>
   <url>
-    <loc>https://retconsulting.be/learning/catalogue/</loc>
-    <lastmod>2026-07-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/learning/catalogue/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/learning/catalogue/"/>
+    <loc>https://retconsulting.be/learning/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/learning/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/learning/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/learning/"/>
   </url>
+  
+  
   <url>
     <loc>https://retconsulting.be/dueday/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/fr/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/privacy/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/privacy/fr/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/support/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/support/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/support/fr/</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/support/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/legal/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/legal/fr/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/about/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/about/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/about/"/>
+  </url>
+  <url>
+    <loc>https://retconsulting.be/about/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/about/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/about/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/privacy/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/privacy/fr/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/support/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/support/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/support/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/support/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/privacy/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/privacy/fr/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/privacy/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/privacy/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/privacy/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/legal/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dials/legal/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dials/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dials/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dials/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/legal/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/dueday/legal/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/dueday/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/dueday/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/dueday/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/legal/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/legal/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/legal/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/legal/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/legal/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/support/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/support/"/>
   </url>
   <url>
     <loc>https://retconsulting.be/emdee/support/fr/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/emdee/support/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/emdee/support/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/emdee/support/"/>
+  </url>
+  <url>
+    <loc>https://retconsulting.be/caly/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/caly/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/caly/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/caly/"/>
+  </url>
+  <url>
+    <loc>https://retconsulting.be/caly/fr/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://retconsulting.be/caly/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://retconsulting.be/caly/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://retconsulting.be/caly/"/>
   </url>
 </urlset>

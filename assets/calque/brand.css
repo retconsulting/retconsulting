@@ -1,0 +1,26 @@
+/* Brand Book 1.1 · Signature B */
+.ret-lockup{display:block;position:relative;width:176px;max-width:100%;aspect-ratio:1289.57/251.04;background:url("brand/RET-encre.svg") center/contain no-repeat;flex:none}
+.ret-lockup>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.brand,.pg-brand,.rc-wordmark,.ls-brand):has(.ret-lockup){display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;text-decoration:none}
+.rc-wordmark .ret-lockup,.ed-footer .ret-lockup{width:160px}
+@media(prefers-color-scheme:dark){.ret-lockup{background-image:url("brand/RET-clair.svg")}}
+@media(max-width:1024px){.topbar .ret-lockup{width:152px}}
+@media(max-width:850px){.topbar .ret-lockup{width:176px}}
+@media(max-width:510px){.topbar .ret-lockup,.pg-head .ret-lockup{width:clamp(128px,calc(93vw - 228px),176px)}}
+@media(max-width:374px){.topbar .commands{gap:0}.topbar .commands .black{padding-inline:9px;font-size:12px}}
+@media(max-width:348px){.topbar .topin{width:96%}.topbar .commands .black{padding-inline:7px}.topbar .commands .menu{width:36px;min-width:36px}}
+/* Disponibilités */
+#contact .ct-avail{container-type:inline-size;min-width:0}
+#contact .ct-avail-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;padding:0}
+#contact .ct-avail-head h3{font-size:clamp(21px,5.1cqw,25px)}
+#contact .ct-avail-head p{margin:0;font-size:13px;line-height:1.45}
+#contact .ct-avail-list{margin-top:14px}
+#contact .ct-avail-list a{min-height:50px;gap:1px 10px;padding-block:12px;line-height:1.42;grid-template-columns:1fr 16px}
+#contact .ct-avail-list svg{grid-column:2;grid-row:1/3}
+#contact .ct-avail-name{grid-column:1;font-size:15px;font-weight:600}
+#contact .ct-avail-state{grid-column:1;font-size:14px}
+@container(min-width:450px){
+ #contact .ct-avail-list a{grid-template-columns:auto 1fr 16px;min-height:56px}
+ #contact .ct-avail-state{grid-column:2;text-align:right}
+ #contact .ct-avail-list svg{grid-column:3;grid-row:1}
+}

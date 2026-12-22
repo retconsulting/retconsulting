@@ -1,0 +1,6 @@
+@layer geometry {
+@media (max-width:520px){.vp-builder-unsure{display:block;min-height:0;padding:12px 0}}
+.v17-page .studio-heading > div:only-child {align-self:stretch}
+.vp-cases .vp-nowrap {white-space:nowrap}
+
+}

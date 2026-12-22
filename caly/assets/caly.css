@@ -1,0 +1,130 @@
+/* Caly · page-specific styles. Shared app-page styles live in /assets/paysage/products.css. */
+.ed-app[data-product="caly"] {--product-horizon:58% 62%}
+.ed-app[data-product="caly"]:not(.ed-app-doc) .ls-hero::before {
+  background:linear-gradient(180deg,#070b129c,transparent 24%,transparent 68%,var(--pg-ground)),linear-gradient(90deg,#0b1018d6,#0b1018b0 35%,#0f141c2e 64%,transparent 90%);
+}
+.ed-app[data-product="caly"] .ls-brand img {border-radius:6px}
+.ed-app[data-product="caly"] .product-hero-screen {height:clamp(275px,31vw,500px)}
+.ed-app[data-product="caly"] .ls-feature {border-color:#262a30}
+
+/* The four objects, drawn as they appear on the grid */
+.ed-app[data-product="caly"] .ls-feature .ed-plate:has(.ed-window)::before {background:linear-gradient(145deg,#1a243321,transparent 46%,#1220353d)}
+.ed-app[data-product="caly"] .ls-feature .ed-window {
+  width:84%;max-width:430px;color:#f1f4f8;border:1px solid #dfe9ff2d;background:#1d232c;
+  box-shadow:inset 0 1px 0 #e6f0ff22,0 12px 30px #080b1040;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .ed-app[data-product="caly"] .ls-feature .ed-window {
+    background:linear-gradient(132deg,#5c7ea425,transparent 48%,#4b6b9a2d),rgb(18 23 31 / 74%);
+    -webkit-backdrop-filter:blur(19px) saturate(.9);backdrop-filter:blur(19px) saturate(.9);
+  }
+}
+.ed-app[data-product="caly"] .ed-windowbar {border-color:#e2ecff18}
+.ed-app[data-product="caly"] .ed-windowbar i {background:#dbe6f784}
+.cy-grid {
+  --cy-row:clamp(30px,3.1vw,40px);
+  position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;
+  margin:0;padding:10px 12px 12px;border-radius:12px;background:#f6f7fb;color:#1b1f27;
+  font:500 12px/1.25 var(--pg-sans);box-shadow:inset 0 0 0 1px #ffffff,0 1px 2px #0b0f1626;
+}
+.cy-hours {display:grid;grid-template-rows:auto repeat(4,var(--cy-row));color:#8a909c;font-size:11px;font-variant-numeric:tabular-nums}
+.cy-hours span {align-self:start;transform:translateY(-.55em)}
+.cy-hours span:first-child {transform:none;visibility:hidden;height:26px}
+.cy-day {position:relative;display:grid;grid-template-rows:auto repeat(4,var(--cy-row));min-width:0}
+.cy-day::before {content:"";position:absolute;inset:26px 0 0;background:repeating-linear-gradient(180deg,#dfe2ea 0 1px,transparent 1px var(--cy-row));pointer-events:none}
+.cy-flagrow {height:26px;display:flex;align-items:center}
+.cy-flag {
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 7px;border-radius:5px 9px 9px 5px;
+  background:#fff;color:#2a2f39;box-shadow:inset 0 0 0 1px #d5d9e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cy-flag::before {content:"";flex:none;width:9px;height:11px;background:#c2264b;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+.cy-item {position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-width:0;margin:2px 0;padding:0 11px;border-radius:9px;overflow:hidden}
+.cy-item b {font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cy-item small {font:400 11px/1.3 var(--pg-sans);opacity:.74;white-space:nowrap}
+.cy-appt {grid-row:2;background:#59cfa2;color:#0c2a1f}
+.cy-hold {grid-row:3 / span 2;justify-content:flex-start;padding-top:8px;background:#e8e2fb;color:#2d2350;box-shadow:inset 0 0 0 1px #cfc4f3}
+.cy-hold::after {content:"";position:absolute;inset:0 0 0 auto;width:9px;background:repeating-linear-gradient(135deg,#8f78dc 0 2px,transparent 2px 5px)}
+.cy-ticket {
+  position:relative;z-index:2;grid-row:5;margin:3px 0;
+  display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;border-radius:8px;overflow:hidden;
+  background:#f5f8c4;color:#2b2f12;box-shadow:0 2px 5px #1b1f2726,inset 0 0 0 1px #d9df7c;
+}
+.cy-ticket i {position:relative;align-self:stretch;display:grid;place-items:center;background:#e2ea52;border-right:1.5px dashed #a9b12f}
+.cy-ticket i::before {content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4b5014}
+.cy-ticket b {padding:0 10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cy-key {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin:14px 0 0;padding:0;list-style:none;font:400 clamp(12px,.95vw,14px)/1.35 var(--pg-sans);color:#d5dbe6}
+.cy-key li {display:flex;align-items:center;gap:8px;min-width:0}
+.cy-key li::before {content:"";flex:none;width:14px;height:10px;border-radius:3px;background:var(--k)}
+.cy-key .k-appt {--k:#59cfa2}
+.cy-key .k-hold {--k:repeating-linear-gradient(135deg,#a995ea 0 2px,#e8e2fb 2px 4px)}
+.cy-key .k-task {--k:#e2ea52}
+.cy-key .k-due::before {width:10px;height:12px;border-radius:0;background:#e2456a;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+@media (max-width:420px) {.cy-key {grid-template-columns:1fr}}
+
+/* Closing band */
+.ed-app[data-product="caly"] .ls-close .ls-vignette {background-image:url("/assets/landscape/practice-advisory.webp");background-position:50% 60%}
+.cy-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:10px}
+@media (forced-colors:active) {.cy-item,.cy-ticket,.cy-flag {border:1px solid CanvasText}}
+
+/* Motion 2.0 · Caly. Tokens come from /assets/v17/motion.css; the engine is /assets/v17/motion.js. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Opening: the landscape settles, the screen takes its place. Nothing is ever hidden. */
+  .ed-app[data-product="caly"] .ls-hero .ls-panorama {animation:cy-settle var(--m-show) var(--m-out) both}
+  .ed-app[data-product="caly"] .product-hero-screen {animation:cy-screen var(--m-draw) var(--m-out) both}
+  .ed-app[data-product="caly"] .ls-signatures > span {animation:cy-fact var(--m-enter) var(--m-out) backwards}
+  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(1) {animation-delay:380ms}
+  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(2) {animation-delay:450ms}
+  .ed-app[data-product="caly"] .ls-signatures > span:nth-child(n+3) {animation-delay:510ms}
+
+  /* Arrival, once, when a block enters. Transitions live on .is-in only. */
+  .ed-app[data-product="caly"] :is(.ls-feature,.ed-specs,.ls-close).is-in :is(.ed-plate,.ls-feature-copy > *,.cy-item,.cy-ticket,.cy-flag,.cy-key li,.ed-specs > h2,.ed-specs > p,.ed-rows > div,.ls-intro > *,.cy-actions,.ls-close > .ed-proofs) {
+    transition:opacity var(--m-swap) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms)),transform var(--m-enter) var(--m-out) calc(var(--m-at,0ms) + var(--m-d,0ms));
+  }
+  /* A feature: the plate first, then the sentence that explains it */
+  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ed-plate {opacity:0;transform:translateY(24px) scale(.96)}
+  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > h2 {opacity:0;transform:translateY(16px)}
+  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > p {opacity:0;transform:translateY(10px)}
+  .ed-app[data-product="caly"] .ls-feature.is-armed:not(.is-in) .ls-feature-copy > .ed-proofs {opacity:0}
+  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > h2 {--m-at:120ms}
+  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > p {--m-at:190ms}
+  .ed-app[data-product="caly"] .ls-feature.is-armed .ls-feature-copy > .ed-proofs {--m-at:300ms}
+  /* The four objects are set on the grid one by one, each with its name in the key */
+  .ed-app[data-product="caly"] #objects.is-armed:not(.is-in) :is(.cy-item,.cy-ticket,.cy-flag) {opacity:0;transform:translateY(-8px)}
+  .ed-app[data-product="caly"] #objects.is-armed:not(.is-in) .cy-key li {opacity:0}
+  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-appt,.k-appt) {--m-at:420ms}
+  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-hold,.k-hold) {--m-at:560ms}
+  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-ticket,.k-task) {--m-at:700ms}
+  .ed-app[data-product="caly"] #objects.is-armed :is(.cy-flag,.k-due) {--m-at:840ms}
+  /* The table of facts */
+  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) > h2 {opacity:0;transform:translateY(16px)}
+  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) > p,
+  .ed-app[data-product="caly"] .ed-specs.is-armed:not(.is-in) .ed-rows > div {opacity:0;transform:translateY(10px)}
+  .ed-app[data-product="caly"] .ed-specs.is-armed > p {--m-at:70ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div {--m-at:140ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(2) {--m-d:70ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(3) {--m-d:130ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(4) {--m-d:180ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(5) {--m-d:220ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(6) {--m-d:250ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(7) {--m-d:275ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(8) {--m-d:295ms}
+  .ed-app[data-product="caly"] .ed-specs.is-armed .ed-rows > div:nth-child(n+9) {--m-d:310ms}
+  /* The closing band */
+  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) .ls-intro > h2 {opacity:0;transform:translateY(16px)}
+  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) .ls-intro > p {opacity:0;transform:translateY(10px)}
+  .ed-app[data-product="caly"] .ls-close.is-armed:not(.is-in) :is(.cy-actions,.ls-close > .ed-proofs) {opacity:0}
+  .ed-app[data-product="caly"] .ls-close.is-armed .ls-intro > p {--m-at:70ms}
+  .ed-app[data-product="caly"] .ls-close.is-armed .cy-actions {--m-at:200ms}
+  .ed-app[data-product="caly"] .ls-close.is-armed > .ed-proofs {--m-at:260ms}
+}
+@keyframes cy-settle {from {scale:1.035}}
+@keyframes cy-screen {from {translate:0 24px;scale:.96}}
+@keyframes cy-fact {from {opacity:0;translate:0 10px}}
+/* "View app screens" opens and closes with the site's disclosure recipe */
+@supports selector(details::details-content) and (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) and (interactivity:inert) {
+  @media screen and (prefers-reduced-motion:no-preference) {
+    .ed-app[data-product="caly"] .ed-proofs::details-content {display:flow-root;interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size 150ms cubic-bezier(.23,1,.32,1),opacity 90ms linear,content-visibility 150ms allow-discrete}
+    .ed-app[data-product="caly"] .ed-proofs[open]::details-content {block-size:auto;opacity:1;transition-duration:205ms,135ms,205ms}
+    .ed-app[data-product="caly"] .ed-proofs:not([open]) > :not(summary) {interactivity:inert}
+  }
+}
